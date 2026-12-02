@@ -1,4 +1,4 @@
-"""Récupère la météo (Open-Meteo) puis écrit data.json.
+name: Mise à jour météo
 
 on:
   schedule:
