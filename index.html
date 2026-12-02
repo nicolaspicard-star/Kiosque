@@ -66,7 +66,7 @@
   </div>
   <div id="droite">
     <div class="bloc"><h2>Course à pied</h2><div id="plan"><div class="vide">Chargement…</div></div></div>
-    <div class="bloc"><h2>Pense-bête</h2><div id="notes"><div class="vide">Chargement…</div></div></div>
+    <div class="bloc"><h2>To Do List</h2><div id="notes"><div class="vide">Chargement…</div></div></div>
   </div>
 </div>
 <div id="maj"></div>
@@ -224,7 +224,7 @@ function affichePlan(t) {
 function afficheNotes(t) {
   var liste = lignes(t), h = "";
   for (var i = 0; i < liste.length; i++) h += '<div class="note">• ' + echappe(liste[i]) + '</div>';
-  document.getElementById("notes").innerHTML = h || '<div class="vide">Rien à noter</div>';
+  document.getElementById("notes").innerHTML = h || '<div class="vide">Rien à faire</div>';
 }
 
 function lis(url, ok, err) {
