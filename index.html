@@ -227,12 +227,15 @@ function afficheNotes(t) {
   document.getElementById("notes").innerHTML = h || '<div class="vide">Rien à faire</div>';
 }
 
+/* Dossier de la page, avec "/" final même si l'adresse a été ouverte sans (ex. /Kiosque) */
+var BASE = location.pathname.replace(/\/?(index\.html)?$/, "/");
+
 function lis(url, ok, err) {
   var x = new XMLHttpRequest();
-  x.open("GET", url + "?t=" + new Date().getTime(), true);
+  x.open("GET", BASE + url + "?t=" + new Date().getTime(), true);
   x.onreadystatechange = function () {
     if (x.readyState !== 4) return;
-    if (x.status === 200) { try { ok(x.responseText); } catch (e) { err(); } } else { err(); }
+    if (x.status === 200) { try { ok(x.responseText); } catch (e) { err("lecture"); } } else { err(x.status); }
   };
   x.send();
 }
@@ -243,7 +246,7 @@ function charge() {
     afficheMeteo(d.meteo);
     afficheAstre(d.meteo);
     document.getElementById("maj").innerHTML = "Données de " + (d.maj || "?");
-  }, function () { document.getElementById("maj").innerHTML = "Hors ligne – nouvel essai bientôt"; });
+  }, function (c) { document.getElementById("maj").innerHTML = "Hors ligne (" + c + ") – nouvel essai bientôt"; });
   lis("plan.txt", affichePlan, function () {});
   lis("notes.txt", afficheNotes, function () {});
 }
