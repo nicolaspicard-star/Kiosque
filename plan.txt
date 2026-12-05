@@ -1,6 +1,61 @@
 # Une séance par ligne : AAAA-MM-JJ Séance
-2026-12-02 Repos (ou 30 min très facile)
-2026-12-03 Vamos : footing + 1 × 4' à 4:08 + 3 lignes droites
-2026-12-04 Repos
-2026-12-05 Footing 20 min très facile + 3 lignes droites
+# Marathon de Barcelone 14/03/2027, objectif 3h15. Allures : AM 4:37, semi 4:20, 10 km 4:05, VMA 3:43 (16 km/h), EF 5:22-5:47
+# Séances de fractionné : + 20' footing avant et 10' RC après
 2026-12-06 10 km de Saint-Pan : 4:10 sur 3 km, puis 4:07-4:08
+2026-12-21 Bodypump 45'
+2026-12-22 8×200 m VMA en 45" (R 2')
+2026-12-24 2×10' allure 10 km à 4:05 (R 3')
+2026-12-25 CX Works gainage (si cours maintenu)
+2026-12-27 Sortie longue 15 km EF (5:22-5:47)
+2026-12-28 Bodypump 45'
+2026-12-29 10×300 m VMA en 1:07 (R 2')
+2026-12-31 2×15' allure semi à 4:20 (R 3')
+2027-01-01 CX Works gainage (si cours maintenu)
+2027-01-03 Sortie longue 20 km EF (5:22-5:47)
+2027-01-04 Bodypump 45'
+2027-01-05 15×40" en côte, effort allure 5 km
+2027-01-07 2×20' allure semi à 4:20 (R 4')
+2027-01-08 CX Works gainage
+2027-01-10 Sortie longue 24 km EF (5:22-5:47)
+2027-01-11 Bodypump 45' : jambes légères
+2027-01-12 8×400 m allure 10 km en 1:38 (R 3')
+2027-01-14 2×25' allure marathon à 4:37 (R 4')
+2027-01-15 CX Works gainage
+2027-01-17 Sortie longue 26 km EF (5:22-5:47)
+2027-01-18 Bodypump 45' : jambes légères
+2027-01-19 6×500 m allure 10 km en 2:03 (R 4')
+2027-01-21 2×30' allure marathon à 4:37 (R 5')
+2027-01-22 CX Works : gainage seul, rien pour les jambes
+2027-01-24 Sortie longue 30 km EF (5:22-5:47)
+2027-01-25 Bodypump 45' : jambes légères (régénération)
+2027-01-26 20' EF + 10' allure marathon à 4:37 + 10' RC
+2027-01-29 CX Works gainage
+2027-01-31 Sortie longue 12 km EF (5:22-5:47)
+2027-02-01 Bodypump 45'
+2027-02-02 2×(10×30"/30") VMA à 3:43, R 4' entre blocs
+2027-02-04 3×20' allure marathon à 4:37 (R 4')
+2027-02-05 CX Works gainage
+2027-02-07 Sortie longue 25 km EF (5:22-5:47)
+2027-02-08 Bodypump 45' : jambes légères
+2027-02-09 10×1000 m allure 10 km en 4:05 (R 5')
+2027-02-11 3×15' allure semi à 4:20 (R 3')
+2027-02-12 CX Works : gainage seul, rien pour les jambes
+2027-02-14 Sortie longue 30 km EF (5:22-5:47)
+2027-02-15 Bodypump 45' : jambes légères
+2027-02-16 10×500 m allure 10 km en 2:03 (R 4')
+2027-02-18 4×8' allure semi à 4:20 (R 2')
+2027-02-19 CX Works gainage
+2027-02-21 Sortie longue 20 km EF (5:22-5:47)
+2027-02-22 Bodypump 45'
+2027-02-23 5×2000 m allure semi en 8:41 (R 4')
+2027-02-25 3×25' allure marathon à 4:37 (R 4')
+2027-02-26 CX Works gainage
+2027-02-28 Sortie longue 18 km EF (5:22-5:47)
+2027-03-01 Dernier Bodypump : léger partout
+2027-03-02 10×200 m VMA en 45" (R 2')
+2027-03-04 4×10' allure marathon à 4:37 (R 3')
+2027-03-05 Dernier CX Works : léger
+2027-03-07 Sortie longue 16 km EF (5:22-5:47)
+2027-03-09 50' footing EF, puis repos
+2027-03-13 Déroulage 10-15' tranquille
+2027-03-14 MARATHON DE BARCELONE : 4:37/km, semi en 1:37:30
