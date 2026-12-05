@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marathon de Barcelone</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Barcelone">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="apple-touch-icon" href="marathon-180.png">
+<link rel="icon" type="image/png" href="marathon-180.png">
+<link rel="manifest" href="marathon.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Sacramento&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: carnet de club, chaleureux et net
+   IDEA: le rond dégradé du logo Vamos devient le dossard de l'objectif
+   PICTURE: grand cercle menthe → sable → corail sur fond noir, chrono dedans
+   COLOUR and TYPE: noir, menthe #a6d6d4, sable #cdbfb4, corail #e07b78 ; Sacramento + Barlow Condensed + Inter
+   LAYOUT: cercle en tête, allures en rangée, puis semaines en liste à dates suspendues */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f6,#0b0b0b);--card:light-dark(#fff,#171515);--ink:light-dark(#111,#f3efec);--mut:light-dark(#6a625e,#a89f9a);--line:light-dark(#ece4df,#2a2624);--mint:#a6d6d4;--sand:#cdbfb4;--coral:#e07b78;--ok:light-dark(#2f8f86,#a6d6d4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.num{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05}
+.band{padding:clamp(22px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:#0b0b0b;color:#f3efec;padding-top:max(22px,env(safe-area-inset-top))}
+.hero h1{margin:0;font-weight:400;font-size:clamp(34px,6vw,48px);line-height:1.05;text-wrap:balance}
+.hero h1 em{font:400 1.35em/1 Sacramento,cursive;color:var(--coral);margin-right:.15em}
+.hero h1 span{font-family:"Barlow Condensed",sans-serif;font-weight:500;letter-spacing:.5px}
+.disc{width:min(78vw,340px);aspect-ratio:1;border-radius:50%;margin:22px auto 6px;background:linear-gradient(180deg,var(--mint),var(--sand) 50%,var(--coral));color:#111;display:grid;place-content:center;text-align:center;box-shadow:0 18px 50px rgba(224,123,120,.25)}
+.disc label{font-size:14px;font-weight:600}
+.disc .big{font-size:clamp(64px,19vw,96px);letter-spacing:-1px}
+.disc input{font:600 16px Inter,sans-serif;width:120px;margin:6px auto 0;padding:9px;text-align:center;border:1px solid rgba(17,17,17,.35);border-radius:22px;background:rgba(255,255,255,.55);color:#111;min-height:44px}
+.disc input:focus{outline:3px solid #111;outline-offset:2px}
+.disc .cd{font-size:14px;margin-top:8px}.disc .cd b{font-family:"Barlow Condensed";font-size:22px}
+.paces{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:20px}
+.pc{padding:10px 12px;border-radius:12px;border:1px solid #2a2624}
+.pc b{display:block;font-size:13px;font-weight:600;color:#a89f9a}
+.pc .num{font-size:30px;white-space:nowrap}.pc small{font-size:13px;color:#a89f9a}
+.pc.am{background:var(--coral);border-color:var(--coral);color:#111}.pc.am b,.pc.am small{color:#111}
+</style>
+<header class="band hero"><div class="wrap">
+  <h1><em>Barcelone</em> <span>marathon · 14 mars 2027</span></h1>
+  <div class="disc">
+    <label for="tgt">Objectif</label>
+    <div class="num big" id="tgtBig">3:15:00</div>
+    <input id="tgt" value="3:15:00" inputmode="numeric" aria-label="Temps visé (h:mm:ss)">
+    <div class="cd"><b id="cd">–</b> <span id="cdw"></span></div>
+  </div>
+  <div class="paces" id="paces"></div>
+</div></header>
+
+<style>
+.note{font-size:14px;color:var(--mut);max-width:70ch}.note b{color:var(--ink)}
+.prog{display:flex;align-items:center;gap:12px;margin:14px 0 4px;font-size:14px}
+.bar{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--coral));width:0}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+</style>
+<section class="band" style="padding-bottom:0"><div class="wrap">
+  <div class="prog"><span id="pt">0 / 0 séances</span><div class="bar"><i id="pb"></i></div><button class="go" id="goNow">Cette semaine</button></div>
+</div></section>
+
+<style>
+.wk{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;scroll-margin-top:12px}
+.wk.now{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral)}
+.wh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.wh h2{margin:0;font:700 28px/1.05 "Barlow Condensed",sans-serif}.wh h2 span{color:var(--coral)}
+.wh small{color:var(--mut);font-size:14px}
+.tag{font:600 13px Inter,sans-serif;padding:2px 9px;border-radius:20px;background:var(--mint);color:#111;margin-left:6px;vertical-align:3px}
+.ss{display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:12px;padding:12px 16px;border-top:1px solid var(--line);align-items:start}
+.ss:first-of-type{border-top:0}
+.dt .num{font-size:30px;display:block}.dt small{font-size:13px;color:var(--mut)}
+.ty{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:6px;margin-bottom:4px;color:#111}
+.t-VMA{background:#111;color:#fff}.t-10{background:#f3c9c7}.t-SEMI{background:var(--sand)}.t-AM{background:var(--coral)}.t-EF{background:var(--mint)}.t-RACE{background:linear-gradient(90deg,var(--mint),var(--coral))}.t-RENFO{background:transparent;color:var(--mut);border:1px solid var(--line)}
+:root[data-theme=dark] .t-VMA{background:#f3efec;color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .t-VMA{background:#f3efec;color:#111}}
+.tx{margin:0}.tg{margin:4px 0 0;font-size:14px;color:var(--mut)}.tg b{color:var(--ink);white-space:nowrap}
+.ss.renfo .tx{color:var(--mut)}
+.ck{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;cursor:pointer;color:#111;font-size:20px;font-weight:700}
+.ck:focus-visible{outline:3px solid var(--coral)}
+.ss.done .tx,.ss.done .tg{opacity:.5}.ss.done .ck{border-color:transparent;background:linear-gradient(180deg,var(--mint),var(--coral))}
+footer{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+</style>
+<main class="band" style="padding-top:8px"><div class="wrap" id="plan"></div></main>
+<footer class="band" style="padding-top:0"><div class="wrap">
+  <p class="note">Allures déduites de l'objectif : <b>marathon</b> = temps ÷ 42,195 ; <b>semi</b> ≈ 17 s/km plus vite ; <b>10 km</b> ≈ 32 s/km plus vite ; <b>VMA</b> en supposant le 10 km à ~91 % de VMA ; <b>EF</b> = allure marathon + 45 à 70 s/km. Fractionné : 20′ de footing avant, 10′ de retour au calme après, récupérations en trot lent. Jours proposés : séance 1 le mardi, séance 2 le jeudi, sortie longue le dimanche ; renfo Bodypump le lundi et CX Works le vendredi. Semaine 6 : « 10 allure marathon » lu comme 10′ à allure marathon.</p>
+</div></footer>
+
+<script>
+{
+const START=new Date(2026,11,21), RACE=new Date(2027,2,14);
+const DN=['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'], MN=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const W=[
+ {s:[[1,'VMA','8×200 m à 100 % VMA, R 2′',{n:8,m:200,p:'VMA',rec:2}],[3,'10','2×10′ allure 10 km, R 3′',{n:2,s:600,p:'K10',rec:3}],[6,'EF','Sortie longue 15 km en EF',{ef:15}]]},
+ {s:[[1,'VMA','10×300 m à 100 % VMA, R 2′',{n:10,m:300,p:'VMA',rec:2}],[3,'SEMI','2×15′ allure semi, R 3′',{n:2,s:900,p:'SEMI',rec:3}],[6,'EF','Sortie longue 20 km en EF',{ef:20}]]},
+ {s:[[1,'VMA','15×40″ en côte',{n:15,s:40,p:'HILL',rec:1}],[3,'SEMI','2×20′ allure semi, R 4′',{n:2,s:1200,p:'SEMI',rec:4}],[6,'EF','Sortie longue 24 km en EF',{ef:24}]]},
+ {s:[[1,'10','8×400 m allure 10 km, R 3′',{n:8,m:400,p:'K10',rec:3}],[3,'AM','2×25′ allure marathon, R 4′',{n:2,s:1500,p:'AM',rec:4}],[6,'EF','Sortie longue 26 km en EF',{ef:26}]]},
+ {s:[[1,'10','6×500 m allure 10 km, R 4′',{n:6,m:500,p:'K10',rec:4}],[3,'AM','2×30′ allure marathon, R 5′',{n:2,s:1800,p:'AM',rec:5}],[6,'EF','Sortie longue 30 km en EF',{ef:30}]]},
+ {tag:'Régénération',s:[[1,'AM','20′ EF puis 10′ allure marathon',{n:1,s:600,p:'AM',rec:0}],[6,'EF','Sortie longue 12 km en EF',{ef:12}]]},
+ {s:[[1,'VMA','2×(10×30″/30″), R 4′ entre blocs',{n:20,s:30,p:'VMA',rec:.5,x:4}],[3,'AM','3×20′ allure marathon, R 4′',{n:3,s:1200,p:'AM',rec:4}],[6,'EF','Sortie longue 25 km en EF',{ef:25}]]},
+ {s:[[1,'10','10×1000 m allure 10 km, R 5′',{n:10,m:1000,p:'K10',rec:5}],[3,'SEMI','3×15′ allure semi, R 3′',{n:3,s:900,p:'SEMI',rec:3}],[6,'EF','Sortie longue 30 km en EF',{ef:30}]]},
+ {s:[[1,'10','10×500 m allure 10 km, R 4′',{n:10,m:500,p:'K10',rec:4}],[3,'SEMI','4×8′ allure semi, R 2′',{n:4,s:480,p:'SEMI',rec:2}],[6,'EF','Sortie longue 20 km en EF',{ef:20}]]},
+ {s:[[1,'SEMI','5×2000 m allure semi, R 4′',{n:5,m:2000,p:'SEMI',rec:4}],[3,'AM','3×25′ allure marathon, R 4′',{n:3,s:1500,p:'AM',rec:4}],[6,'EF','Sortie longue 18 km en EF',{ef:18}]]},
+ {s:[[1,'VMA','10×200 m à 100 % VMA, R 2′',{n:10,m:200,p:'VMA',rec:2}],[3,'AM','4×10′ allure marathon, R 3′',{n:4,s:600,p:'AM',rec:3}],[6,'EF','Sortie longue 16 km en EF',{ef:16}]]},
+ {tag:'Semaine du marathon',s:[[1,'EF','50′ de footing en EF (lundi ou mardi), puis repos',{min:50}],[5,'EF','Déroulage 10 à 15′ tranquille',{min:12}],[6,'RACE','Marathon de Barcelone — GO, et plaisir !',{race:1}]]}
+];
+const LEG=new Set([3,4,5,7,8]);
+for(let i=0;i<11;i++){
+  W[i].s.unshift([0,'RENFO','Bodypump 45′ (17h30)',{renfo:LEG.has(i)?'Lendemain de grosse sortie longue : charges légères sur squats et fentes ; haut du corps et gainage normaux':i==10?'Dernier Pump avant le marathon : charges légères partout':'Charges habituelles. Jambes lourdes au réveil → vélo ou footing court à la place'}]);
+  W[i].s.splice(W[i].s.length-1,0,[4,'RENFO','CX Works (gainage)',{renfo:(i==4||i==7?'Avant les 30 km : gainage pur, rien de lourd pour les jambes':i==10?'Dernier renfo : léger':'Gainage et abdos, sans entamer les jambes avant la sortie longue')+(i<2?' (jour férié : si le cours est maintenu)':'')}]);
+}
+const LBL={VMA:'VMA',10:'Allure 10 km',SEMI:'Allure semi',AM:'Allure marathon',EF:'Endurance',RACE:'Jour J',RENFO:'Renfo'};
+const $=id=>document.getElementById(id);
+let done={};try{done=JSON.parse(localStorage.getItem('bcn27')||'{}')}catch(e){}
+let tgtSaved=null;try{tgtSaved=localStorage.getItem('bcn27t')}catch(e){}
+
+const save=()=>{try{localStorage.setItem('bcn27',JSON.stringify(done));if(parseT($('tgt').value))localStorage.setItem('bcn27t',$('tgt').value)}catch(e){}};
+const parseT=v=>{const p=v.trim().split(':').map(Number);if(p.some(isNaN))return null;const s=p.length==3?p[0]*3600+p[1]*60+p[2]:p.length==2?p[0]*3600+p[1]*60:null;return s&&s>7200&&s<21600?s:null};
+if(tgtSaved&&parseT(tgtSaved))$('tgt').value=tgtSaved;
+const mmss=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const dur=s=>s>=60?mmss(s):Math.round(s)+' s';
+const hms=s=>{s=Math.round(s);return Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const day=(w,d)=>new Date(START.getFullYear(),START.getMonth(),START.getDate()+w*7+d);
+const fd=d=>d.getDate()+' '+MN[d.getMonth()];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function P(T){const am=T/42.195,k10=am-32;return{AM:am,SEMI:am-17,K10:k10,VMA:k10*.91,EFa:am+45,EFb:am+70,FT:am+58,REC:am+120}}
+function km(r,p){
+  if(r.renfo)return 0;if(r.race)return 42.2;if(r.ef)return r.ef;if(r.min)return r.min*60/p.FT;
+  const wu=1800/p.FT,wp=r.p=='HILL'?p.SEMI:p[r.p];
+  const work=r.m?r.n*r.m/1000:r.n*r.s/wp;
+  return wu+work+((r.n-1)*r.rec+(r.x||0))*60/p.REC}
+function target(r,p){
+  if(r.renfo)return esc(r.renfo);
+  if(r.race)return 'Allure <b>'+mmss(p.AM)+'/km</b> · passage semi <b>'+hms(p.AM*21.0975)+'</b>';
+  if(r.ef)return 'EF <b>'+mmss(p.EFa)+'–'+mmss(p.EFb)+'/km</b> · ≈ <b>'+hms(r.ef*(p.EFa+p.EFb)/2).replace(/^0:/,'')+'</b>';
+  if(r.min)return 'EF <b>'+mmss(p.EFa)+'–'+mmss(p.EFb)+'/km</b>';
+  if(r.p=='HILL')return 'Effort soutenu (~allure 5 km), récup en descente trottinée';
+  const pc=p[r.p];let t='Allure <b>'+mmss(pc)+'/km</b>';
+  if(r.m)t+=' · <b>'+dur(pc*r.m/1000)+'</b> par '+(r.m>=1000?r.m/1000+' km':r.m+' m');
+  else if(r.s<=60)t+=' · ≈ <b>'+Math.round(r.s/pc*1000)+' m</b> par fraction';
+  else t+=' · ≈ <b>'+(r.s/pc).toFixed(1).replace('.',',')+' km</b> par bloc';
+  return t}
+function today(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
+function render(){
+  const T=parseT($('tgt').value);if(!T)return;const p=P(T);
+  $('tgtBig').textContent=hms(T);
+  $('paces').innerHTML=[['am','Marathon',p.AM,''],['','Semi',p.SEMI,'≈ '+hms(p.SEMI*21.0975)],['','10 km',p.K10,'≈ '+hms(p.K10*10).replace(/^0:/,'')],['','VMA',p.VMA,(3600/p.VMA).toFixed(1).replace('.',',')+' km/h'],['','Endurance',p.EFa,'à '+mmss(p.EFb)+'/km']]
+   .map(([c,n,v,s])=>`<div class="pc ${c}"><b>${n}</b><span class="num">${mmss(v)}</span>/km<br><small>${s||'≈ '+(3600/v).toFixed(1).replace('.',',')+' km/h'}</small></div>`).join('');
+  const now=today();let tot=0,nd=0;
+  $('plan').innerHTML=W.map((w,i)=>{
+    const a=day(i,0),b=day(i,6),cur=now>=a&&now<=b;
+    const k=w.s.reduce((s,x)=>s+(x[1]=='RACE'?0:km(x[3],p)),0);
+    return `<article class="wk${cur?' now':''}" id="s${i+1}"><div class="wh"><h2>Semaine <span>${i+1}</span>${w.tag?`<span class="tag">${w.tag}</span>`:''}</h2><small>${fd(a)} → ${fd(b)} · ≈ ${Math.round(k)} km${cur?' · cette semaine':''}</small></div>`+
+    w.s.map((x,j)=>{const d=day(i,x[0]),id=i+'-'+j,ok=!!done[id];tot++;if(ok)nd++;
+      return `<div class="ss${ok?' done':''}${x[1]=='RENFO'?' renfo':''}"><div class="dt"><span class="num">${d.getDate()}</span><small>${DN[(d.getDay()+6)%7]} ${MN[d.getMonth()]}</small></div><div><span class="ty t-${x[1]}">${LBL[x[1]]}</span><p class="tx">${esc(x[2])}</p><p class="tg">${target(x[3],p)}</p></div><button class="ck" data-id="${id}" aria-pressed="${ok}" aria-label="Séance faite">${ok?'✓':''}</button></div>`}).join('')+'</article>'}).join('');
+  $('pt').textContent=nd+' / '+tot+' faites';$('pb').style.width=(nd/tot*100)+'%';
+  const dd=Math.round((RACE-now)/864e5);$('cd').textContent=dd>0?'J−'+dd:dd==0?'Jour J':'Terminé';
+  const wi=Math.floor((now-START)/6048e5)+1;$('cdw').textContent=wi<1?'· début le 21 déc.':wi<=12?'· semaine '+wi+' / 12':'';
+}
+function goNow(){const wi=Math.floor((today()-START)/6048e5)+1;const el=$('s'+Math.min(12,Math.max(1,wi)));if(el)el.scrollIntoView({behavior:'smooth'})}
+$('tgt').addEventListener('input',()=>{render();save()});
+$('goNow').addEventListener('click',goNow);
+$('plan').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const id=b.dataset.id;done[id]=!done[id];if(!done[id])delete done[id];save();render()});
+render();
+}
+</script>
+</body>
+</html>
