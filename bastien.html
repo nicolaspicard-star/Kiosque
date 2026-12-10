@@ -38,6 +38,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .hero h1 span{font-family:"Barlow Condensed",sans-serif;font-weight:500;letter-spacing:.5px}
 .disc{width:min(78vw,340px);aspect-ratio:1;border-radius:50%;margin:22px auto 6px;background:linear-gradient(180deg,var(--mint),var(--sand) 50%,var(--coral));color:#111;display:grid;place-content:center;text-align:center;box-shadow:0 18px 50px rgba(224,123,120,.25)}
 .disc label{font-size:14px;font-weight:600}
+.disc .big.ph{color:rgba(17,17,17,.22)}
 .disc .big{font-size:clamp(64px,19vw,96px);letter-spacing:-1px}
 .disc input{font:600 16px Inter,sans-serif;width:120px;margin:6px auto 0;padding:9px;text-align:center;border:1px solid rgba(17,17,17,.35);border-radius:22px;background:rgba(255,255,255,.55);color:#111;min-height:44px}
 .disc input:focus{outline:3px solid #111;outline-offset:2px}
@@ -53,7 +54,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
   <h1><em>Barcelone</em> <span>Bastien · 14 mars 2027</span></h1>
   <div class="disc">
     <label for="tgt">Objectif</label>
-    <div class="num big" id="tgtBig">?:??:??</div>
+    <div class="num big ph" id="tgtBig">0:00:00</div>
     <input id="tgt" value="" placeholder="ex. 3:30:00" inputmode="numeric" aria-label="Temps visé (h:mm:ss)">
     <input id="vma" value="" placeholder="VMA km/h (option)" inputmode="decimal" aria-label="VMA en km/h (facultatif)" style="width:170px">
     <div class="cd"><b id="cd">–</b> <span id="cdw"></span></div>
@@ -186,7 +187,7 @@ const XT={R:'Renfo',C:'Course',V:'Vélo',N:'Natation',A:'Autre'};
 function today(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
 function render(){
   const T=parseT($('tgt').value),p=T?P(T):null;
-  $('tgtBig').textContent=T?hms(T):'?:??:??';
+  $('tgtBig').textContent=T?hms(T):'0:00:00';$('tgtBig').classList.toggle('ph',!T);
   $('hint').textContent=T?(vmaKmh()?'VMA saisie : '+vmaKmh()+' km/h':'VMA estimée depuis l\'objectif — saisis la tienne si tu la connais'):'Saisis ton objectif (h:mm:ss) dans le rond pour calculer tes allures.';
   $('paces').innerHTML=!p?'':[['am','Marathon',p.AM,''],['','Semi',p.SEMI,'≈ '+hms(p.SEMI*21.0975)],['','10 km',p.K10,'≈ '+hms(p.K10*10).replace(/^0:/,'')],['','VMA',p.VMA,(3600/p.VMA).toFixed(1).replace('.',',')+' km/h'],['','Endurance',p.EFa,'à '+mmss(p.EFb)+'/km']]
    .map(([c,n,v,s])=>`<div class="pc ${c}"><b>${n}</b><span class="num">${mmss(v)}</span>/km<br><small>${s||'≈ '+(3600/v).toFixed(1).replace('.',',')+' km/h'}</small></div>`).join('');
