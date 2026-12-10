@@ -100,7 +100,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .ss.renfo .tx{color:var(--mut)}
 .ck{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;cursor:pointer;color:#111;font-size:20px;font-weight:700}
 .ck:focus-visible{outline:3px solid var(--coral)}
-.ss.done .tx,.ss.done .tg{opacity:.5}.ss.done .ck{border-color:transparent;background:linear-gradient(180deg,var(--mint),var(--coral))}
+.ss.done .tx,.ss.done .tg{opacity:.5}.ck{-webkit-appearance:none;appearance:none;padding:0;background-clip:padding-box}
+.ss.done .ck{border:0;background:linear-gradient(180deg,var(--mint),var(--coral));box-shadow:none}
 .nb{margin-top:6px;background:none;border:0;padding:6px 0;min-height:32px;color:var(--coral);font:600 14px Inter,sans-serif;cursor:pointer}
 .nt{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,sans-serif;min-height:64px;resize:vertical}
 .nt:focus{outline:2px solid var(--coral)}
