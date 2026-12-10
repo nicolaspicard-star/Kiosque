@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Marathon de Barcelone</title>
+<title>Marató de Barcelona · Mon plan</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -35,9 +35,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .hero{background:#0b0b0b;color:#f3efec;padding-top:max(22px,env(safe-area-inset-top))}
 .hero h1{margin:0;font-weight:400;font-size:clamp(34px,6vw,48px);line-height:1.05;text-wrap:balance}
 .hero h1 em{font:400 1.35em/1 Sacramento,cursive;color:var(--coral);margin-right:.15em}
-.hero h1 span{font-family:"Barlow Condensed",sans-serif;font-weight:500;letter-spacing:.5px}
+.hero h1 span{display:block;margin-top:8px;font-size:.7em;font-family:"Barlow Condensed",sans-serif;font-weight:500;letter-spacing:.5px}
 .disc{width:min(78vw,340px);aspect-ratio:1;border-radius:50%;margin:22px auto 6px;background:linear-gradient(180deg,var(--mint),var(--sand) 50%,var(--coral));color:#111;display:grid;place-content:center;text-align:center;box-shadow:0 18px 50px rgba(224,123,120,.25)}
 .disc label{font-size:14px;font-weight:600}
+.disc .big.ph{color:rgba(17,17,17,.22)}
 .disc .big{font-size:clamp(64px,19vw,96px);letter-spacing:-1px}
 .disc input{font:600 16px Inter,sans-serif;width:120px;margin:6px auto 0;padding:9px;text-align:center;border:1px solid rgba(17,17,17,.35);border-radius:22px;background:rgba(255,255,255,.55);color:#111;min-height:44px}
 .disc input:focus{outline:3px solid #111;outline-offset:2px}
@@ -47,16 +48,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .pc b{display:block;font-size:13px;font-weight:600;color:#a89f9a}
 .pc .num{font-size:30px;white-space:nowrap}.pc small{font-size:13px;color:#a89f9a}
 .pc.am{background:var(--coral);border-color:var(--coral);color:#111}.pc.am b,.pc.am small{color:#111}
+.hint{margin:14px 0 0;color:#a89f9a;font-size:14px;text-align:center}
 </style>
 <header class="band hero"><div class="wrap">
-  <h1><em>Barcelone</em> <span>marathon · 14 mars 2027</span></h1>
+  <h1><em>Marató de Barcelona</em> <span>Mon plan personnalisé · 14 mars 2027</span></h1>
   <div class="disc">
     <label for="tgt">Objectif</label>
-    <div class="num big" id="tgtBig">3:15:00</div>
-    <input id="tgt" value="3:15:00" inputmode="numeric" aria-label="Temps visé (h:mm:ss)">
+    <div class="num big ph" id="tgtBig">0:00:00</div>
+    <input id="tgt" value="3:15:00" placeholder="0:00:00" inputmode="numeric" aria-label="Temps visé (h:mm:ss)">
+    <input id="vma" value="" placeholder="VMA km/h (option)" inputmode="decimal" aria-label="VMA en km/h (facultatif)" style="width:170px">
     <div class="cd"><b id="cd">–</b> <span id="cdw"></span></div>
   </div>
   <div class="paces" id="paces"></div>
+  <p class="hint" id="hint"></p>
 </div></header>
 
 <style>
@@ -88,17 +92,40 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .ck{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;cursor:pointer;color:#111;font-size:20px;font-weight:700}
 .ck:focus-visible{outline:3px solid var(--coral)}
 .ss.done .tx,.ss.done .tg{opacity:.5}.ss.done .ck{border-color:transparent;background:linear-gradient(180deg,var(--mint),var(--coral))}
+.nb{margin-top:6px;background:none;border:0;padding:6px 0;min-height:32px;color:var(--coral);font:600 14px Inter,sans-serif;cursor:pointer}
+.nt{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,sans-serif;min-height:64px;resize:vertical}
+.nt:focus{outline:2px solid var(--coral)}
+.nv{margin:6px 0 0;font-size:14px;white-space:pre-wrap;border-left:3px solid var(--mint);padding-left:8px}
+.wh h2 i{font:500 18px/1 Inter,sans-serif;font-style:normal;color:var(--mut)}
+.t-X{background:light-dark(#ece6f5,#2c2540);color:light-dark(#4b3a75,#cdbff0)}
+.del{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mut);font-size:18px;cursor:pointer}
+.addw{padding:8px 16px 12px;border-top:1px solid var(--line)}
+.af{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:8px}
+.af select,.af input{font:16px Inter,sans-serif;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.af .row{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--coral);color:#111;font:600 15px Inter,sans-serif;cursor:pointer}
+.btn.l{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.bil{padding:12px 16px;background:light-dark(#f6f1ed,#1f1b1a);border-top:1px solid var(--line);font-size:15px}
+.bil b{font-family:"Barlow Condensed",sans-serif;font-size:22px}.bil small{display:block;color:var(--mut);font-size:13px}
+.bk summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.bk textarea{width:100%;min-height:90px;font:14px/1.4 ui-monospace,monospace;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 footer{padding-bottom:max(28px,env(safe-area-inset-bottom))}
 </style>
 <main class="band" style="padding-top:8px"><div class="wrap" id="plan"></div></main>
 <footer class="band" style="padding-top:0"><div class="wrap">
-  <p class="note">Allures déduites de l'objectif : <b>marathon</b> = temps ÷ 42,195 ; <b>semi</b> ≈ 17 s/km plus vite ; <b>10 km</b> ≈ 32 s/km plus vite ; <b>VMA</b> en supposant le 10 km à ~91 % de VMA ; <b>EF</b> = allure marathon + 45 à 70 s/km. Fractionné : 20′ de footing avant, 10′ de retour au calme après, récupérations en trot lent. Jours proposés : séance 1 le mardi, séance 2 le jeudi, sortie longue le dimanche ; renfo Bodypump le lundi et CX Works le vendredi. Semaine 6 : « 10 allure marathon » lu comme 10′ à allure marathon.</p>
+  <p class="note">Allures déduites de l'objectif : <b>marathon</b> = temps ÷ 42,195 ; <b>semi</b> ≈ 17 s/km plus vite ; <b>10 km</b> ≈ 32 s/km plus vite ; <b>VMA</b> en supposant le 10 km à ~91 % de VMA ; <b>EF</b> = allure marathon + 45 à 70 s/km. Fractionné : 20′ de footing avant, 10′ de retour au calme après, récupérations en trot lent. Plan Vamos complet, 12 semaines à partir du lundi 21 décembre. Renfo : Bodypump le lundi, CX Works le vendredi, arrêt la semaine du marathon. Jours proposés : séance 1 le mardi, séance 2 le jeudi, sortie longue le dimanche. Sans VMA saisie, elle est estimée à partir de l'objectif. Tout est enregistré automatiquement sur ce téléphone, à chaque action. Semaine 6 : « 10 allure marathon » lu comme 10′ à allure marathon.</p>
+  <details class="bk"><summary>Sauvegarder / restaurer mes données</summary>
+    <p class="note">Copie la sauvegarde (dans tes notes ou un message à toi-même) de temps en temps ; colle-la ici pour tout retrouver sur un autre téléphone.</p>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bkCopy">Copier la sauvegarde</button><button class="btn l" id="bkLoad">Restaurer depuis le texte collé</button></div>
+    <textarea id="bkTxt" aria-label="Texte de sauvegarde" placeholder="Colle ici une sauvegarde"></textarea><p class="note" id="bkMsg"></p>
+  </details>
 </div></footer>
 
 <script>
 {
 const START=new Date(2026,11,21), RACE=new Date(2027,2,14);
 const DN=['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'], MN=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const FIRST=0;
 const W=[
  {s:[[1,'VMA','8×200 m à 100 % VMA, R 2′',{n:8,m:200,p:'VMA',rec:2}],[3,'10','2×10′ allure 10 km, R 3′',{n:2,s:600,p:'K10',rec:3}],[6,'EF','Sortie longue 15 km en EF',{ef:15}]]},
  {s:[[1,'VMA','10×300 m à 100 % VMA, R 2′',{n:10,m:300,p:'VMA',rec:2}],[3,'SEMI','2×15′ allure semi, R 3′',{n:2,s:900,p:'SEMI',rec:3}],[6,'EF','Sortie longue 20 km en EF',{ef:20}]]},
@@ -115,33 +142,36 @@ const W=[
 ];
 const LEG=new Set([3,4,5,7,8]);
 for(let i=0;i<11;i++){
-  W[i].s.unshift([0,'RENFO','Bodypump 45′ (17h30)',{renfo:LEG.has(i)?'Lendemain de grosse sortie longue : charges légères sur squats et fentes ; haut du corps et gainage normaux':i==10?'Dernier Pump avant le marathon : charges légères partout':'Charges habituelles. Jambes lourdes au réveil → vélo ou footing court à la place'}]);
-  W[i].s.splice(W[i].s.length-1,0,[4,'RENFO','CX Works (gainage)',{renfo:(i==4||i==7?'Avant les 30 km : gainage pur, rien de lourd pour les jambes':i==10?'Dernier renfo : léger':'Gainage et abdos, sans entamer les jambes avant la sortie longue')+(i<2?' (jour férié : si le cours est maintenu)':'')}]);
+  W[i].s.unshift([0,'RENFO','Bodypump 45′ (17h30)',{rm:45,renfo:LEG.has(i)?'Lendemain de grosse sortie longue : charges légères sur squats et fentes ; haut du corps et gainage normaux':i==10?'Dernier Pump avant le marathon : charges légères partout':'Charges habituelles. Jambes lourdes au réveil → vélo ou footing court à la place'}]);
+  W[i].s.splice(W[i].s.length-1,0,[4,'RENFO','CX Works (gainage)',{rm:30,renfo:(i==4||i==7?'Avant les 30 km : gainage pur, rien de lourd pour les jambes':i==10?'Dernier renfo : léger':'Gainage et abdos, sans entamer les jambes avant la sortie longue')+(i<2?' (jour férié : si le cours est maintenu)':'')}]);
 }
 const LBL={VMA:'VMA',10:'Allure 10 km',SEMI:'Allure semi',AM:'Allure marathon',EF:'Endurance',RACE:'Jour J',RENFO:'Renfo'};
 const $=id=>document.getElementById(id);
 let done={};try{done=JSON.parse(localStorage.getItem('bcn27')||'{}')}catch(e){}
-let tgtSaved=null;try{tgtSaved=localStorage.getItem('bcn27t')}catch(e){}
+let tgtSaved=null,vmaSaved=null,notes={},extra={},addOpen=null;try{tgtSaved=localStorage.getItem('bcn27t');vmaSaved=localStorage.getItem('bcn27v');notes=JSON.parse(localStorage.getItem('bcn27n')||'{}');extra=JSON.parse(localStorage.getItem('bcn27x')||'{}')}catch(e){}
 
-const save=()=>{try{localStorage.setItem('bcn27',JSON.stringify(done));if(parseT($('tgt').value))localStorage.setItem('bcn27t',$('tgt').value)}catch(e){}};
+const save=()=>{try{localStorage.setItem('bcn27',JSON.stringify(done));localStorage.setItem('bcn27n',JSON.stringify(notes));localStorage.setItem('bcn27x',JSON.stringify(extra));if(parseT($('tgt').value))localStorage.setItem('bcn27t',$('tgt').value);localStorage.setItem('bcn27v',$('vma').value)}catch(e){}};
 const parseT=v=>{v=String(v||'').trim().toLowerCase();let p;
   if(/^\d+$/.test(v)){p=v.length==3?[v[0],v.slice(1),0]:v.length==5?[v[0],v.slice(1,3),v.slice(3)]:v.length==6?[v.slice(0,2),v.slice(2,4),v.slice(4)]:null;if(!p)return null;p=p.map(Number)}
   else{p=v.split(/[^0-9]+/).filter(Boolean).map(Number);if(p.length==2)p.push(0);if(p.length!=3)return null}
   if(p[1]>59||p[2]>59)return null;const s=p[0]*3600+p[1]*60+p[2];return s>7200&&s<21600?s:null};
 if(tgtSaved&&parseT(tgtSaved))$('tgt').value=tgtSaved;
+if(vmaSaved)$('vma').value=vmaSaved;
+const vmaKmh=()=>{const v=parseFloat(($('vma').value||'').replace(',','.'));return v>=10&&v<=25?v:null};
 const mmss=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const dur=s=>s>=60?mmss(s):Math.round(s)+' s';
 const hms=s=>{s=Math.round(s);return Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const day=(w,d)=>new Date(START.getFullYear(),START.getMonth(),START.getDate()+w*7+d);
 const fd=d=>d.getDate()+' '+MN[d.getMonth()];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-function P(T){const am=T/42.195,k10=am-32;return{AM:am,SEMI:am-17,K10:k10,VMA:k10*.91,EFa:am+45,EFb:am+70,FT:am+58,REC:am+120}}
+function P(T){const am=T/42.195,k10=am-32,v=vmaKmh();return{AM:am,SEMI:am-17,K10:k10,VMA:v?3600/v:k10*.91,EFa:am+45,EFb:am+70,FT:am+58,REC:am+120}}
 function km(r,p){
   if(r.renfo)return 0;if(r.race)return 42.2;if(r.ef)return r.ef;if(r.min)return r.min*60/p.FT;
   const wu=1800/p.FT,wp=r.p=='HILL'?p.SEMI:p[r.p];
   const work=r.m?r.n*r.m/1000:r.n*r.s/wp;
   return wu+work+((r.n-1)*r.rec+(r.x||0))*60/p.REC}
 function target(r,p){
+  if(!p)return r.p=='HILL'?'Effort soutenu (~allure 5 km), récup en descente trottinée':'Saisis ton objectif en haut pour voir les allures';
   if(r.renfo)return esc(r.renfo);
   if(r.race)return 'Allure <b>'+mmss(p.AM)+'/km</b> · passage semi <b>'+hms(p.AM*21.0975)+'</b>';
   if(r.ef)return 'EF <b>'+mmss(p.EFa)+'–'+mmss(p.EFb)+'/km</b> · ≈ <b>'+hms(r.ef*(p.EFa+p.EFb)/2).replace(/^0:/,'')+'</b>';
@@ -152,28 +182,60 @@ function target(r,p){
   else if(r.s<=60)t+=' · ≈ <b>'+Math.round(r.s/pc*1000)+' m</b> par fraction';
   else t+=' · ≈ <b>'+(r.s/pc).toFixed(1).replace('.',',')+' km</b> par bloc';
   return t}
+function tm(r,p){ // estimated seconds
+  if(r.renfo)return (r.rm||0)*60;if(r.race)return 0;if(r.ef)return r.ef*(p.EFa+p.EFb)/2;if(r.min)return r.min*60;
+  const wp=r.p=='HILL'?p.SEMI:p[r.p],work=r.m?r.n*r.m/1000*wp:r.n*r.s;
+  return 1800+work+((r.n-1)*r.rec+(r.x||0))*60}
+function addBox(i){
+  if(addOpen!==i)return `<div class="addw"><button class="nb" data-add="${i}">+ Ajouter une séance (renfo, vélo…)</button></div>`;
+  const opts=[0,1,2,3,4,5,6].map(d=>{const x=day(i,d);return `<option value="${d}">${DN[d]} ${x.getDate()} ${MN[x.getMonth()]}</option>`}).join('');
+  return `<form class="addw af" data-w="${i}"><select name="d" aria-label="Jour">${opts}</select><select name="t" aria-label="Type">${Object.entries(XT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><input name="l" placeholder="Libellé (ex. Bodypump)" aria-label="Libellé"><input name="min" type="number" min="1" max="600" required placeholder="Durée (min)" aria-label="Durée en minutes"><input name="km" type="number" step="0.1" min="0" placeholder="Km (option)" aria-label="Distance en km"><div class="row"><button class="btn" type="submit">Ajouter</button><button class="btn l" type="button" data-cancel="1">Annuler</button></div></form>`}
+const hm=s=>{const m=Math.round(s/60);return Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')};
+const XT={R:'Renfo',C:'Course',V:'Vélo',N:'Natation',A:'Autre'};
 function today(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
 function render(){
-  const T=parseT($('tgt').value);if(!T)return;const p=P(T);
-  $('tgtBig').textContent=hms(T);
-  $('paces').innerHTML=[['am','Marathon',p.AM,''],['','Semi',p.SEMI,'≈ '+hms(p.SEMI*21.0975)],['','10 km',p.K10,'≈ '+hms(p.K10*10).replace(/^0:/,'')],['','VMA',p.VMA,(3600/p.VMA).toFixed(1).replace('.',',')+' km/h'],['','Endurance',p.EFa,'à '+mmss(p.EFb)+'/km']]
+  const T=parseT($('tgt').value),p=T?P(T):null;
+  $('tgtBig').textContent=T?hms(T):'0:00:00';$('tgtBig').classList.toggle('ph',!T);
+  $('hint').textContent=T?(vmaKmh()?'VMA saisie : '+vmaKmh()+' km/h':'VMA estimée depuis l\'objectif — saisis la tienne si tu la connais'):'Saisis ton objectif (h:mm:ss) dans le rond (ex. 3:30:00 ou 33000) pour calculer tes allures.';
+  $('paces').innerHTML=!p?'':[['am','Marathon',p.AM,''],['','Semi',p.SEMI,'≈ '+hms(p.SEMI*21.0975)],['','10 km',p.K10,'≈ '+hms(p.K10*10).replace(/^0:/,'')],['','VMA',p.VMA,(3600/p.VMA).toFixed(1).replace('.',',')+' km/h'],['','Endurance',p.EFa,'à '+mmss(p.EFb)+'/km']]
    .map(([c,n,v,s])=>`<div class="pc ${c}"><b>${n}</b><span class="num">${mmss(v)}</span>/km<br><small>${s||'≈ '+(3600/v).toFixed(1).replace('.',',')+' km/h'}</small></div>`).join('');
   const now=today();let tot=0,nd=0;
-  $('plan').innerHTML=W.map((w,i)=>{
+  $('plan').innerHTML=W.map((w,i)=>{if(i<FIRST)return '';
     const a=day(i,0),b=day(i,6),cur=now>=a&&now<=b;
-    const k=w.s.reduce((s,x)=>s+(x[1]=='RACE'?0:km(x[3],p)),0);
-    return `<article class="wk${cur?' now':''}" id="s${i+1}"><div class="wh"><h2>Semaine <span>${i+1}</span>${w.tag?`<span class="tag">${w.tag}</span>`:''}</h2><small>${fd(a)} → ${fd(b)} · ≈ ${Math.round(k)} km${cur?' · cette semaine':''}</small></div>`+
+    let dT=0,dK=0;
+    const k=p?w.s.reduce((s,x)=>s+(x[1]=='RACE'?0:km(x[3],p)),0):0;
+    return `<article class="wk${cur?' now':''}" id="s${i+1}"><div class="wh"><h2>Semaine <span>${i+1}</span> <i>des Vamos</i>${w.tag?`<span class="tag">${w.tag}</span>`:''}</h2><small>${fd(a)} → ${fd(b)} ${k?' · ≈ '+Math.round(k)+' km':''}${cur?' · cette semaine':''}</small></div>`+
     w.s.map((x,j)=>{const d=day(i,x[0]),id=i+'-'+j,ok=!!done[id];tot++;if(ok)nd++;
-      return `<div class="ss${ok?' done':''}${x[1]=='RENFO'?' renfo':''}"><div class="dt"><span class="num">${d.getDate()}</span><small>${DN[(d.getDay()+6)%7]} ${MN[d.getMonth()]}</small></div><div><span class="ty t-${x[1]}">${LBL[x[1]]}</span><p class="tx">${esc(x[2])}</p><p class="tg">${target(x[3],p)}</p></div><button class="ck" data-id="${id}" aria-pressed="${ok}" aria-label="Séance faite">${ok?'✓':''}</button></div>`}).join('')+'</article>'}).join('');
+      if(ok&&p&&x[1]!='RACE'){dT+=tm(x[3],p);dK+=km(x[3],p)}
+      return {d:x[0],h:`<div class="ss${ok?' done':''}${x[1]=='RENFO'?' renfo':''}"><div class="dt"><span class="num">${d.getDate()}</span><small>${DN[(d.getDay()+6)%7]} ${MN[d.getMonth()]}</small></div><div><span class="ty t-${x[1]}">${LBL[x[1]]}</span><p class="tx">${esc(x[2])}</p><p class="tg">${target(x[3],p)}</p>${notes[id]?`<p class="nv">${esc(notes[id])}</p>`:''}<button class="nb" data-n="${id}">${notes[id]?'Modifier la note':'+ Ajouter une note'}</button></div><button class="ck" data-id="${id}" aria-pressed="${ok}" aria-label="Séance faite">${ok?'✓':''}</button></div>`}})
+    .concat((extra[i]||[]).map((e,k)=>{const d=day(i,e.d);dT+=e.min*60;if(e.t=='C')dK+=e.km||0;
+      return {d:e.d+.5,h:`<div class="ss"><div class="dt"><span class="num">${d.getDate()}</span><small>${DN[(d.getDay()+6)%7]} ${MN[d.getMonth()]}</small></div><div><span class="ty t-X">${XT[e.t]||'Autre'} · ajoutée</span><p class="tx">${esc(e.l||XT[e.t]||'Séance')}</p><p class="tg"><b>${e.min} min</b>${e.km?' · <b>'+String(e.km).replace('.',',')+' km</b>':''}</p></div><button class="del" data-x="${i}:${k}" aria-label="Supprimer la séance">✕</button></div>`}}))
+    .sort((u,v)=>u.d-v.d).map(o=>o.h).join('')+addBox(i)+`<div class="bil">Bilan de la semaine : <b>${dT?hm(dT):'0h00'}</b> d'entraînement · <b>${Math.round(dK*10)/10>0?String(Math.round(dK*10)/10).replace('.',','):'0'} km</b> courus<small>${p?'Prévu au plan : ≈ '+hm(w.s.reduce((t,x)=>t+(x[1]=='RACE'?0:tm(x[3],p)),0))+' · ≈ '+Math.round(k)+' km. Séances du plan comptées sur estimation, une fois cochées.':'Saisis ton objectif pour estimer les séances du plan.'}</small></div></article>`}).join('');
   $('pt').textContent=nd+' / '+tot+' faites';$('pb').style.width=(nd/tot*100)+'%';
   const dd=Math.round((RACE-now)/864e5);$('cd').textContent=dd>0?'J−'+dd:dd==0?'Jour J':'Terminé';
   const wi=Math.floor((now-START)/6048e5)+1;$('cdw').textContent=wi<1?'· début le 21 déc.':wi<=12?'· semaine '+wi+' / 12':'';
 }
-function goNow(){const wi=Math.floor((today()-START)/6048e5)+1;const el=$('s'+Math.min(12,Math.max(1,wi)));if(el)el.scrollIntoView({behavior:'smooth'})}
+function goNow(){const wi=Math.floor((today()-START)/6048e5)+1;const el=$('s'+Math.min(12,Math.max(FIRST+1,wi)));if(el)el.scrollIntoView({behavior:'smooth'})}
 $('tgt').addEventListener('input',()=>{render();save()});
 $('tgt').addEventListener('blur',()=>{const T=parseT($('tgt').value);if(T){$('tgt').value=hms(T);save()}});
+$('vma').addEventListener('input',()=>{render();save()});
 $('goNow').addEventListener('click',goNow);
-$('plan').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const id=b.dataset.id;done[id]=!done[id];if(!done[id])delete done[id];save();render()});
+$('bkCopy').addEventListener('click',()=>{const t=JSON.stringify({v:1,done,notes,extra,t:$('tgt').value,vma:$('vma').value});$('bkTxt').value=t;
+  try{navigator.clipboard.writeText(t).then(()=>{$('bkMsg').textContent='Sauvegarde copiée.'},()=>{$('bkMsg').textContent='Copie bloquée : sélectionne le texte ci-dessus et copie-le.'})}catch(e){$('bkMsg').textContent='Sélectionne le texte ci-dessus et copie-le.'}});
+$('bkLoad').addEventListener('click',()=>{try{const o=JSON.parse($('bkTxt').value);if(!o||typeof o!=='object'||!o.done)throw 0;
+  done=o.done||{};notes=o.notes||{};extra=o.extra||{};if(o.t)$('tgt').value=o.t;$('vma').value=o.vma||'';save();render();$('bkMsg').textContent='Données restaurées.'}catch(e){$('bkMsg').textContent='Ce texte n\'est pas une sauvegarde valide.'}});
+$('plan').addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=+f.dataset.w,v=Object.fromEntries(new FormData(f));
+  const min=parseInt(v.min,10);if(!(min>0))return;const kmv=parseFloat(String(v.km||'').replace(',','.'));
+  (extra[i]=extra[i]||[]).push({d:+v.d,t:v.t,l:v.l.trim(),min,km:kmv>0?kmv:0});addOpen=null;save();render()});
+$('plan').addEventListener('click',e=>{
+  const ad=e.target.closest('[data-add]');if(ad){addOpen=+ad.dataset.add;render();const f=document.querySelector('form.af');if(f)f.querySelector('input[name=l]').focus();return}
+  if(e.target.closest('[data-cancel]')){addOpen=null;render();return}
+  const dl=e.target.closest('.del');if(dl){const [i,k]=dl.dataset.x.split(':').map(Number);extra[i].splice(k,1);save();render();return}
+  const nb=e.target.closest('.nb');
+  if(nb){const id=nb.dataset.n,box=nb.parentNode;if(box.querySelector('.nt'))return;const v=box.querySelector('.nv');if(v)v.remove();nb.textContent='Enregistrer';nb.classList.add('sv');
+    const t=document.createElement('textarea');t.className='nt';t.value=notes[id]||'';t.placeholder='Ressenti, chrono, FC, météo…';box.insertBefore(t,nb);t.focus();
+    nb.onclick=ev=>{ev.stopPropagation();const val=t.value.trim();if(val)notes[id]=val;else delete notes[id];save();render()};return}
+  const b=e.target.closest('.ck');if(!b)return;const id=b.dataset.id;done[id]=!done[id];if(!done[id])delete done[id];save();render()});
 render();
 }
 </script>
