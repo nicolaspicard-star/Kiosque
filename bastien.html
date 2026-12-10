@@ -95,11 +95,29 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .nt{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,sans-serif;min-height:64px;resize:vertical}
 .nt:focus{outline:2px solid var(--coral)}
 .nv{margin:6px 0 0;font-size:14px;white-space:pre-wrap;border-left:3px solid var(--mint);padding-left:8px}
+.wh h2 i{font:500 18px/1 Inter,sans-serif;font-style:normal;color:var(--mut)}
+.t-X{background:light-dark(#ece6f5,#2c2540);color:light-dark(#4b3a75,#cdbff0)}
+.del{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mut);font-size:18px;cursor:pointer}
+.addw{padding:8px 16px 12px;border-top:1px solid var(--line)}
+.af{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:8px}
+.af select,.af input{font:16px Inter,sans-serif;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.af .row{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--coral);color:#111;font:600 15px Inter,sans-serif;cursor:pointer}
+.btn.l{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.bil{padding:12px 16px;background:light-dark(#f6f1ed,#1f1b1a);border-top:1px solid var(--line);font-size:15px}
+.bil b{font-family:"Barlow Condensed",sans-serif;font-size:22px}.bil small{display:block;color:var(--mut);font-size:13px}
+.bk summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.bk textarea{width:100%;min-height:90px;font:14px/1.4 ui-monospace,monospace;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 footer{padding-bottom:max(28px,env(safe-area-inset-bottom))}
 </style>
 <main class="band" style="padding-top:8px"><div class="wrap" id="plan"></div></main>
 <footer class="band" style="padding-top:0"><div class="wrap">
-  <p class="note">Allures déduites de l'objectif : <b>marathon</b> = temps ÷ 42,195 ; <b>semi</b> ≈ 17 s/km plus vite ; <b>10 km</b> ≈ 32 s/km plus vite ; <b>VMA</b> en supposant le 10 km à ~91 % de VMA ; <b>EF</b> = allure marathon + 45 à 70 s/km. Fractionné : 20′ de footing avant, 10′ de retour au calme après, récupérations en trot lent. Plan Vamos repris à partir de la semaine 3 (coupure pendant les fêtes). Jours proposés : séance 1 le mardi, séance 2 le jeudi, sortie longue le dimanche. Sans VMA saisie, elle est estimée à partir de l'objectif. Cases cochées et notes restent enregistrées sur ce téléphone. Semaine 6 : « 10 allure marathon » lu comme 10′ à allure marathon.</p>
+  <p class="note">Allures déduites de l'objectif : <b>marathon</b> = temps ÷ 42,195 ; <b>semi</b> ≈ 17 s/km plus vite ; <b>10 km</b> ≈ 32 s/km plus vite ; <b>VMA</b> en supposant le 10 km à ~91 % de VMA ; <b>EF</b> = allure marathon + 45 à 70 s/km. Fractionné : 20′ de footing avant, 10′ de retour au calme après, récupérations en trot lent. Plan Vamos repris à partir de la semaine 3 (coupure pendant les fêtes). Jours proposés : séance 1 le mardi, séance 2 le jeudi, sortie longue le dimanche. Sans VMA saisie, elle est estimée à partir de l'objectif. Tout est enregistré automatiquement sur ce téléphone, à chaque action. Semaine 6 : « 10 allure marathon » lu comme 10′ à allure marathon.</p>
+  <details class="bk"><summary>Sauvegarder / restaurer mes données</summary>
+    <p class="note">Copie la sauvegarde (dans tes notes ou un message à toi-même) de temps en temps ; colle-la ici pour tout retrouver sur un autre téléphone.</p>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bkCopy">Copier la sauvegarde</button><button class="btn l" id="bkLoad">Restaurer depuis le texte collé</button></div>
+    <textarea id="bkTxt" aria-label="Texte de sauvegarde" placeholder="Colle ici une sauvegarde"></textarea><p class="note" id="bkMsg"></p>
+  </details>
 </div></footer>
 
 <script>
@@ -124,9 +142,9 @@ const W=[
 const LBL={VMA:'VMA',10:'Allure 10 km',SEMI:'Allure semi',AM:'Allure marathon',EF:'Endurance',RACE:'Jour J',RENFO:'Renfo'};
 const $=id=>document.getElementById(id);
 let done={};try{done=JSON.parse(localStorage.getItem('bast27')||'{}')}catch(e){}
-let tgtSaved=null,vmaSaved=null,notes={};try{tgtSaved=localStorage.getItem('bast27t');vmaSaved=localStorage.getItem('bast27v');notes=JSON.parse(localStorage.getItem('bast27n')||'{}')}catch(e){}
+let tgtSaved=null,vmaSaved=null,notes={},extra={},addOpen=null;try{tgtSaved=localStorage.getItem('bast27t');vmaSaved=localStorage.getItem('bast27v');notes=JSON.parse(localStorage.getItem('bast27n')||'{}');extra=JSON.parse(localStorage.getItem('bast27x')||'{}')}catch(e){}
 
-const save=()=>{try{localStorage.setItem('bast27',JSON.stringify(done));localStorage.setItem('bast27n',JSON.stringify(notes));if(parseT($('tgt').value))localStorage.setItem('bast27t',$('tgt').value);localStorage.setItem('bast27v',$('vma').value)}catch(e){}};
+const save=()=>{try{localStorage.setItem('bast27',JSON.stringify(done));localStorage.setItem('bast27n',JSON.stringify(notes));localStorage.setItem('bast27x',JSON.stringify(extra));if(parseT($('tgt').value))localStorage.setItem('bast27t',$('tgt').value);localStorage.setItem('bast27v',$('vma').value)}catch(e){}};
 const parseT=v=>{const p=v.trim().split(':').map(Number);if(p.some(isNaN))return null;const s=p.length==3?p[0]*3600+p[1]*60+p[2]:p.length==2?p[0]*3600+p[1]*60:null;return s&&s>7200&&s<21600?s:null};
 if(tgtSaved&&parseT(tgtSaved))$('tgt').value=tgtSaved;
 if(vmaSaved)$('vma').value=vmaSaved;
@@ -155,6 +173,16 @@ function target(r,p){
   else if(r.s<=60)t+=' · ≈ <b>'+Math.round(r.s/pc*1000)+' m</b> par fraction';
   else t+=' · ≈ <b>'+(r.s/pc).toFixed(1).replace('.',',')+' km</b> par bloc';
   return t}
+function tm(r,p){ // estimated seconds
+  if(r.race||r.renfo)return 0;if(r.ef)return r.ef*(p.EFa+p.EFb)/2;if(r.min)return r.min*60;
+  const wp=r.p=='HILL'?p.SEMI:p[r.p],work=r.m?r.n*r.m/1000*wp:r.n*r.s;
+  return 1800+work+((r.n-1)*r.rec+(r.x||0))*60}
+function addBox(i){
+  if(addOpen!==i)return `<div class="addw"><button class="nb" data-add="${i}">+ Ajouter une séance (renfo, vélo…)</button></div>`;
+  const opts=[0,1,2,3,4,5,6].map(d=>{const x=day(i,d);return `<option value="${d}">${DN[d]} ${x.getDate()} ${MN[x.getMonth()]}</option>`}).join('');
+  return `<form class="addw af" data-w="${i}"><select name="d" aria-label="Jour">${opts}</select><select name="t" aria-label="Type">${Object.entries(XT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><input name="l" placeholder="Libellé (ex. Bodypump)" aria-label="Libellé"><input name="min" type="number" min="1" max="600" required placeholder="Durée (min)" aria-label="Durée en minutes"><input name="km" type="number" step="0.1" min="0" placeholder="Km (option)" aria-label="Distance en km"><div class="row"><button class="btn" type="submit">Ajouter</button><button class="btn l" type="button" data-cancel="1">Annuler</button></div></form>`}
+const hm=s=>{const m=Math.round(s/60);return Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')};
+const XT={R:'Renfo',C:'Course',V:'Vélo',N:'Natation',A:'Autre'};
 function today(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
 function render(){
   const T=parseT($('tgt').value),p=T?P(T):null;
@@ -165,10 +193,15 @@ function render(){
   const now=today();let tot=0,nd=0;
   $('plan').innerHTML=W.map((w,i)=>{if(i<FIRST)return '';
     const a=day(i,0),b=day(i,6),cur=now>=a&&now<=b;
+    let dT=0,dK=0;
     const k=p?w.s.reduce((s,x)=>s+(x[1]=='RACE'?0:km(x[3],p)),0):0;
-    return `<article class="wk${cur?' now':''}" id="s${i+1}"><div class="wh"><h2>Semaine <span>${i+1}</span>${w.tag?`<span class="tag">${w.tag}</span>`:''}</h2><small>${fd(a)} → ${fd(b)} ${k?' · ≈ '+Math.round(k)+' km':''}${cur?' · cette semaine':''}</small></div>`+
+    return `<article class="wk${cur?' now':''}" id="s${i+1}"><div class="wh"><h2>Semaine <span>${i+1}</span> <i>des Vamos</i>${w.tag?`<span class="tag">${w.tag}</span>`:''}</h2><small>${fd(a)} → ${fd(b)} ${k?' · ≈ '+Math.round(k)+' km':''}${cur?' · cette semaine':''}</small></div>`+
     w.s.map((x,j)=>{const d=day(i,x[0]),id=i+'-'+j,ok=!!done[id];tot++;if(ok)nd++;
-      return `<div class="ss${ok?' done':''}${x[1]=='RENFO'?' renfo':''}"><div class="dt"><span class="num">${d.getDate()}</span><small>${DN[(d.getDay()+6)%7]} ${MN[d.getMonth()]}</small></div><div><span class="ty t-${x[1]}">${LBL[x[1]]}</span><p class="tx">${esc(x[2])}</p><p class="tg">${target(x[3],p)}</p>${notes[id]?`<p class="nv">${esc(notes[id])}</p>`:''}<button class="nb" data-n="${id}">${notes[id]?'Modifier la note':'+ Ajouter une note'}</button></div><button class="ck" data-id="${id}" aria-pressed="${ok}" aria-label="Séance faite">${ok?'✓':''}</button></div>`}).join('')+'</article>'}).join('');
+      if(ok&&p&&x[1]!='RACE'){dT+=tm(x[3],p);dK+=km(x[3],p)}
+      return {d:x[0],h:`<div class="ss${ok?' done':''}${x[1]=='RENFO'?' renfo':''}"><div class="dt"><span class="num">${d.getDate()}</span><small>${DN[(d.getDay()+6)%7]} ${MN[d.getMonth()]}</small></div><div><span class="ty t-${x[1]}">${LBL[x[1]]}</span><p class="tx">${esc(x[2])}</p><p class="tg">${target(x[3],p)}</p>${notes[id]?`<p class="nv">${esc(notes[id])}</p>`:''}<button class="nb" data-n="${id}">${notes[id]?'Modifier la note':'+ Ajouter une note'}</button></div><button class="ck" data-id="${id}" aria-pressed="${ok}" aria-label="Séance faite">${ok?'✓':''}</button></div>`}})
+    .concat((extra[i]||[]).map((e,k)=>{const d=day(i,e.d);dT+=e.min*60;if(e.t=='C')dK+=e.km||0;
+      return {d:e.d+.5,h:`<div class="ss"><div class="dt"><span class="num">${d.getDate()}</span><small>${DN[(d.getDay()+6)%7]} ${MN[d.getMonth()]}</small></div><div><span class="ty t-X">${XT[e.t]||'Autre'} · ajoutée</span><p class="tx">${esc(e.l||XT[e.t]||'Séance')}</p><p class="tg"><b>${e.min} min</b>${e.km?' · <b>'+String(e.km).replace('.',',')+' km</b>':''}</p></div><button class="del" data-x="${i}:${k}" aria-label="Supprimer la séance">✕</button></div>`}}))
+    .sort((u,v)=>u.d-v.d).map(o=>o.h).join('')+addBox(i)+`<div class="bil">Bilan de la semaine : <b>${dT?hm(dT):'0h00'}</b> d'entraînement · <b>${Math.round(dK*10)/10>0?String(Math.round(dK*10)/10).replace('.',','):'0'} km</b> courus<small>${p?'Prévu au plan : ≈ '+hm(w.s.reduce((t,x)=>t+(x[1]=='RACE'?0:tm(x[3],p)),0))+' · ≈ '+Math.round(k)+' km. Séances du plan comptées sur estimation, une fois cochées.':'Saisis ton objectif pour estimer les séances du plan.'}</small></div></article>`}).join('');
   $('pt').textContent=nd+' / '+tot+' faites';$('pb').style.width=(nd/tot*100)+'%';
   const dd=Math.round((RACE-now)/864e5);$('cd').textContent=dd>0?'J−'+dd:dd==0?'Jour J':'Terminé';
   const wi=Math.floor((now-START)/6048e5)+1;$('cdw').textContent=wi<=FIRST?'· début le 4 janv.':wi<=12?'· semaine '+wi+' / 12':'';
@@ -177,7 +210,17 @@ function goNow(){const wi=Math.floor((today()-START)/6048e5)+1;const el=$('s'+Ma
 $('tgt').addEventListener('input',()=>{render();save()});
 $('vma').addEventListener('input',()=>{render();save()});
 $('goNow').addEventListener('click',goNow);
+$('bkCopy').addEventListener('click',()=>{const t=JSON.stringify({v:1,done,notes,extra,t:$('tgt').value,vma:$('vma').value});$('bkTxt').value=t;
+  try{navigator.clipboard.writeText(t).then(()=>{$('bkMsg').textContent='Sauvegarde copiée.'},()=>{$('bkMsg').textContent='Copie bloquée : sélectionne le texte ci-dessus et copie-le.'})}catch(e){$('bkMsg').textContent='Sélectionne le texte ci-dessus et copie-le.'}});
+$('bkLoad').addEventListener('click',()=>{try{const o=JSON.parse($('bkTxt').value);if(!o||typeof o!=='object'||!o.done)throw 0;
+  done=o.done||{};notes=o.notes||{};extra=o.extra||{};if(o.t)$('tgt').value=o.t;$('vma').value=o.vma||'';save();render();$('bkMsg').textContent='Données restaurées.'}catch(e){$('bkMsg').textContent='Ce texte n\'est pas une sauvegarde valide.'}});
+$('plan').addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=+f.dataset.w,v=Object.fromEntries(new FormData(f));
+  const min=parseInt(v.min,10);if(!(min>0))return;const kmv=parseFloat(String(v.km||'').replace(',','.'));
+  (extra[i]=extra[i]||[]).push({d:+v.d,t:v.t,l:v.l.trim(),min,km:kmv>0?kmv:0});addOpen=null;save();render()});
 $('plan').addEventListener('click',e=>{
+  const ad=e.target.closest('[data-add]');if(ad){addOpen=+ad.dataset.add;render();const f=document.querySelector('form.af');if(f)f.querySelector('input[name=l]').focus();return}
+  if(e.target.closest('[data-cancel]')){addOpen=null;render();return}
+  const dl=e.target.closest('.del');if(dl){const [i,k]=dl.dataset.x.split(':').map(Number);extra[i].splice(k,1);save();render();return}
   const nb=e.target.closest('.nb');
   if(nb){const id=nb.dataset.n,box=nb.parentNode;if(box.querySelector('.nt'))return;const v=box.querySelector('.nv');if(v)v.remove();nb.textContent='Enregistrer';nb.classList.add('sv');
     const t=document.createElement('textarea');t.className='nt';t.value=notes[id]||'';t.placeholder='Ressenti, chrono, FC, météo…';box.insertBefore(t,nb);t.focus();
