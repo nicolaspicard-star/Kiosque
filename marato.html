@@ -113,7 +113,7 @@ footer{padding-bottom:max(28px,env(safe-area-inset-bottom))}
 </style>
 <main class="band" style="padding-top:8px"><div class="wrap" id="plan"></div></main>
 <footer class="band" style="padding-top:0"><div class="wrap">
-  <p class="note">Allures déduites de l'objectif : <b>marathon</b> = temps ÷ 42,195 ; <b>semi</b> ≈ 17 s/km plus vite ; <b>10 km</b> ≈ 32 s/km plus vite ; <b>VMA</b> en supposant le 10 km à ~91 % de VMA ; <b>EF</b> = allure marathon + 45 à 70 s/km. Fractionné : 20′ de footing avant, 10′ de retour au calme après, récupérations en trot lent. Plan Vamos repris à partir de la semaine 3 (coupure pendant les fêtes). Jours proposés : séance 1 le mardi, séance 2 le jeudi, sortie longue le dimanche. Sans VMA saisie, elle est estimée à partir de l'objectif. Tout est enregistré automatiquement sur ce téléphone, à chaque action. Semaine 6 : « 10 allure marathon » lu comme 10′ à allure marathon.</p>
+  <p class="note">Allures déduites de l'objectif : <b>marathon</b> = temps ÷ 42,195 ; <b>semi</b> ≈ 17 s/km plus vite ; <b>10 km</b> ≈ 32 s/km plus vite ; <b>VMA</b> en supposant le 10 km à ~91 % de VMA ; <b>EF</b> = allure marathon + 45 à 70 s/km. Fractionné : 20′ de footing avant, 10′ de retour au calme après, récupérations en trot lent. Plan Vamos complet, 12 semaines à partir du lundi 21 décembre. Jours proposés : séance 1 le mardi, séance 2 le jeudi, sortie longue le dimanche. Sans VMA saisie, elle est estimée à partir de l'objectif. Tout est enregistré automatiquement sur ce téléphone, à chaque action. Semaine 6 : « 10 allure marathon » lu comme 10′ à allure marathon.</p>
   <details class="bk"><summary>Sauvegarder / restaurer mes données</summary>
     <p class="note">Copie la sauvegarde (dans tes notes ou un message à toi-même) de temps en temps ; colle-la ici pour tout retrouver sur un autre téléphone.</p>
     <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bkCopy">Copier la sauvegarde</button><button class="btn l" id="bkLoad">Restaurer depuis le texte collé</button></div>
@@ -125,7 +125,7 @@ footer{padding-bottom:max(28px,env(safe-area-inset-bottom))}
 {
 const START=new Date(2026,11,21), RACE=new Date(2027,2,14);
 const DN=['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'], MN=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-const FIRST=2;
+const FIRST=0;
 const W=[
  {s:[[1,'VMA','8×200 m à 100 % VMA, R 2′',{n:8,m:200,p:'VMA',rec:2}],[3,'10','2×10′ allure 10 km, R 3′',{n:2,s:600,p:'K10',rec:3}],[6,'EF','Sortie longue 15 km en EF',{ef:15}]]},
  {s:[[1,'VMA','10×300 m à 100 % VMA, R 2′',{n:10,m:300,p:'VMA',rec:2}],[3,'SEMI','2×15′ allure semi, R 3′',{n:2,s:900,p:'SEMI',rec:3}],[6,'EF','Sortie longue 20 km en EF',{ef:20}]]},
@@ -142,10 +142,10 @@ const W=[
 ];
 const LBL={VMA:'VMA',10:'Allure 10 km',SEMI:'Allure semi',AM:'Allure marathon',EF:'Endurance',RACE:'Jour J',RENFO:'Renfo'};
 const $=id=>document.getElementById(id);
-let done={};try{done=JSON.parse(localStorage.getItem('bast27')||'{}')}catch(e){}
-let tgtSaved=null,vmaSaved=null,notes={},extra={},addOpen=null;try{tgtSaved=localStorage.getItem('bast27t');vmaSaved=localStorage.getItem('bast27v');notes=JSON.parse(localStorage.getItem('bast27n')||'{}');extra=JSON.parse(localStorage.getItem('bast27x')||'{}')}catch(e){}
+let done={};try{done=JSON.parse(localStorage.getItem('mbcn27')||'{}')}catch(e){}
+let tgtSaved=null,vmaSaved=null,notes={},extra={},addOpen=null;try{tgtSaved=localStorage.getItem('mbcn27t');vmaSaved=localStorage.getItem('mbcn27v');notes=JSON.parse(localStorage.getItem('mbcn27n')||'{}');extra=JSON.parse(localStorage.getItem('mbcn27x')||'{}')}catch(e){}
 
-const save=()=>{try{localStorage.setItem('bast27',JSON.stringify(done));localStorage.setItem('bast27n',JSON.stringify(notes));localStorage.setItem('bast27x',JSON.stringify(extra));if(parseT($('tgt').value))localStorage.setItem('bast27t',$('tgt').value);localStorage.setItem('bast27v',$('vma').value)}catch(e){}};
+const save=()=>{try{localStorage.setItem('mbcn27',JSON.stringify(done));localStorage.setItem('mbcn27n',JSON.stringify(notes));localStorage.setItem('mbcn27x',JSON.stringify(extra));if(parseT($('tgt').value))localStorage.setItem('mbcn27t',$('tgt').value);localStorage.setItem('mbcn27v',$('vma').value)}catch(e){}};
 const parseT=v=>{const p=v.trim().split(':').map(Number);if(p.some(isNaN))return null;const s=p.length==3?p[0]*3600+p[1]*60+p[2]:p.length==2?p[0]*3600+p[1]*60:null;return s&&s>7200&&s<21600?s:null};
 if(tgtSaved&&parseT(tgtSaved))$('tgt').value=tgtSaved;
 if(vmaSaved)$('vma').value=vmaSaved;
@@ -205,7 +205,7 @@ function render(){
     .sort((u,v)=>u.d-v.d).map(o=>o.h).join('')+addBox(i)+`<div class="bil">Bilan de la semaine : <b>${dT?hm(dT):'0h00'}</b> d'entraînement · <b>${Math.round(dK*10)/10>0?String(Math.round(dK*10)/10).replace('.',','):'0'} km</b> courus<small>${p?'Prévu au plan : ≈ '+hm(w.s.reduce((t,x)=>t+(x[1]=='RACE'?0:tm(x[3],p)),0))+' · ≈ '+Math.round(k)+' km. Séances du plan comptées sur estimation, une fois cochées.':'Saisis ton objectif pour estimer les séances du plan.'}</small></div></article>`}).join('');
   $('pt').textContent=nd+' / '+tot+' faites';$('pb').style.width=(nd/tot*100)+'%';
   const dd=Math.round((RACE-now)/864e5);$('cd').textContent=dd>0?'J−'+dd:dd==0?'Jour J':'Terminé';
-  const wi=Math.floor((now-START)/6048e5)+1;$('cdw').textContent=wi<=FIRST?'· début le 4 janv.':wi<=12?'· semaine '+wi+' / 12':'';
+  const wi=Math.floor((now-START)/6048e5)+1;$('cdw').textContent=wi<1?'· début le 21 déc.':wi<=12?'· semaine '+wi+' / 12':'';
 }
 function goNow(){const wi=Math.floor((today()-START)/6048e5)+1;const el=$('s'+Math.min(12,Math.max(FIRST+1,wi)));if(el)el.scrollIntoView({behavior:'smooth'})}
 $('tgt').addEventListener('input',()=>{render();save()});
