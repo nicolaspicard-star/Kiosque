@@ -78,7 +78,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
 </style>
 <section class="band" style="padding-bottom:0"><div class="wrap">
-  <div class="prog" style="flex-wrap:wrap"><span id="pt">0 / 0 séances</span><div class="bar"><i id="pb"></i></div><button class="go" id="goNow">Cette semaine</button><span id="kmt" style="flex-basis:100%;color:var(--mut)"></span></div>
+  <div class="prog" style="flex-wrap:wrap"><span id="pt">0 / 0 séances</span><div class="bar"><i id="pb"></i></div><button class="go" id="goNow">Cette semaine</button></div>
+  <div class="prog" id="kmRow" hidden><span>Km</span><div class="bar"><i id="kb"></i></div><span id="kmt" style="color:var(--mut);white-space:nowrap"></span></div>
 </div></section>
 
 <style>
@@ -221,7 +222,7 @@ function render(){
       return {d:e.d+.5,h:`<div class="ss"><div class="dt"><span class="num">${d.getDate()}</span><small>${DN[(d.getDay()+6)%7]} ${MN[d.getMonth()]}</small></div><div><span class="ty t-X">${XT[e.t]||'Autre'} · ajoutée</span><p class="tx">${esc(e.l||XT[e.t]||'Séance')}</p><p class="tg"><b>${e.min} min</b>${e.km?' · <b>'+String(e.km).replace('.',',')+' km</b>':''}</p></div><button class="del" data-x="${i}:${k}" aria-label="Supprimer la séance">✕</button></div>`}}))
     .sort((u,v)=>u.d-v.d).map(o=>o.h).join('')+addBox(i)+`${(KD+=dK,'')}<div class="bil">Bilan de la semaine : <b>${dT?hm(dT):'0h00'}</b> d'entraînement · <b>${Math.round(dK*10)/10>0?String(Math.round(dK*10)/10).replace('.',','):'0'} km</b> courus<small>${p?'Prévu au plan : ≈ '+hm(w.s.reduce((t,x)=>t+(x[1]=='RACE'?0:tm(x[3],p)),0))+' · ≈ '+Math.round(k)+' km. Séances du plan comptées sur estimation, une fois cochées.':'Saisis ton objectif pour estimer les séances du plan.'}</small></div></article>`}).join('');
   $('pt').textContent=nd+' / '+tot+' faites';
-  $('kmt').innerHTML=p?'Km courus : <b style="color:var(--ink)">'+String(Math.round(KD*10)/10).replace('.',',')+' km</b> sur ≈ '+Math.round(KP)+' km prévus (+ 42,2 le jour J)':'';$('pb').style.width=(nd/tot*100)+'%';
+  $('kmRow').hidden=!p;if(p){const pc=KP?Math.min(100,KD/KP*100):0;$('kb').style.width=pc+'%';$('kmt').textContent=Math.round(KD)+' / '+Math.round(KP)+' km · '+Math.round(pc)+' %'}$('pb').style.width=(nd/tot*100)+'%';
   const dd=Math.round((RACE-now)/864e5);
   $('hola').innerHTML=(NAME?'¡Hola '+NAME+'! ':'¡Vamos! ')+(dd>1?'Faltan <b>'+dd+' días</b> para la Marató.':dd==1?'Falta <b>1 día</b>. ¡Mañana es el gran día!':dd==0?'<b>¡Hoy es el día!</b>':'<b>¡Enhorabuena!</b>');$('cd').textContent=dd>0?'J−'+dd:dd==0?'Jour J':'Terminé';
   const wi=Math.floor((now-START)/6048e5)+1;$('cdw').textContent=wi<1?'· début le 21 déc.':wi<=12?'· semaine '+wi+' / 12':'';
