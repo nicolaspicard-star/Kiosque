@@ -40,7 +40,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .disc label{font-size:14px;font-weight:600}
 .disc .big.ph{color:rgba(17,17,17,.22)}
 .disc .big{font-size:clamp(64px,19vw,96px);letter-spacing:-1px}
-.disc input{font:600 16px Inter,sans-serif;width:120px;margin:6px auto 0;padding:9px;text-align:center;border:1px solid rgba(17,17,17,.35);border-radius:22px;background:rgba(255,255,255,.55);color:#111;min-height:44px}
+.flds{display:flex;gap:8px;justify-content:center;margin-top:4px}.flds label{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600}
+.disc input{font:600 16px Inter,sans-serif;width:104px;margin:0;padding:9px;text-align:center;border:1px solid rgba(17,17,17,.35);border-radius:22px;background:rgba(255,255,255,.85);color:#111;min-height:44px}
 .disc input:focus{outline:3px solid #111;outline-offset:2px}
 .disc .cd{font-size:14px;margin-top:8px}.disc .cd b{font-family:"Barlow Condensed";font-size:22px}
 .paces{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:20px}
@@ -53,10 +54,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 <header class="band hero"><div class="wrap">
   <h1><em>Marató de Barcelona</em> <span>Mon plan personnalisé · 14 mars 2027</span></h1>
   <div class="disc">
-    <label for="tgt">Objectif</label>
-    <div class="num big ph" id="tgtBig">0:00:00</div>
-    <input id="tgt" value="3:15:00" placeholder="0:00:00" inputmode="numeric" aria-label="Temps visé (h:mm:ss)">
-    <input id="vma" value="" placeholder="VMA km/h (option)" inputmode="decimal" aria-label="VMA en km/h (facultatif)" style="width:170px">
+    <label>Objectif</label>
+    <div class="num big ph" id="tgtBig">0h00</div>
+    <div class="flds"><label>Temps visé<input id="tgt" value="3h15" placeholder="ex. 3h30" inputmode="numeric" aria-label="Temps visé, en heures et minutes"></label><label>VMA km/h<input id="vma" value="" placeholder="facultatif" inputmode="decimal" aria-label="VMA en km/h, facultatif"></label></div>
     <div class="cd"><b id="cd">–</b> <span id="cdw"></span></div>
   </div>
   <div class="paces" id="paces"></div>
@@ -152,7 +152,7 @@ let tgtSaved=null,vmaSaved=null,notes={},extra={},addOpen=null;try{tgtSaved=loca
 
 const save=()=>{try{localStorage.setItem('bcn27',JSON.stringify(done));localStorage.setItem('bcn27n',JSON.stringify(notes));localStorage.setItem('bcn27x',JSON.stringify(extra));if(parseT($('tgt').value))localStorage.setItem('bcn27t',$('tgt').value);localStorage.setItem('bcn27v',$('vma').value)}catch(e){}};
 const parseT=v=>{v=String(v||'').trim().toLowerCase();let p;
-  if(/^\d+$/.test(v)){p=v.length==3?[v[0],v.slice(1),0]:v.length==5?[v[0],v.slice(1,3),v.slice(3)]:v.length==6?[v.slice(0,2),v.slice(2,4),v.slice(4)]:null;if(!p)return null;p=p.map(Number)}
+  if(/^\d+$/.test(v)){p=v.length==1?[v,0,0]:v.length==3?[v[0],v.slice(1),0]:v.length==5?[v[0],v.slice(1,3),v.slice(3)]:v.length==6?[v.slice(0,2),v.slice(2,4),v.slice(4)]:null;if(!p)return null;p=p.map(Number)}
   else{p=v.split(/[^0-9]+/).filter(Boolean).map(Number);if(p.length==2)p.push(0);if(p.length!=3)return null}
   if(p[1]>59||p[2]>59)return null;const s=p[0]*3600+p[1]*60+p[2];return s>7200&&s<21600?s:null};
 if(tgtSaved&&parseT(tgtSaved))$('tgt').value=tgtSaved;
@@ -160,6 +160,7 @@ if(vmaSaved)$('vma').value=vmaSaved;
 const vmaKmh=()=>{const v=parseFloat(($('vma').value||'').replace(',','.'));return v>=10&&v<=25?v:null};
 const mmss=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const dur=s=>s>=60?mmss(s):Math.round(s)+' s';
+const goal=s=>{s=Math.round(s);return s%60?hms(s):Math.floor(s/3600)+'h'+String(Math.floor(s%3600/60)).padStart(2,'0')};
 const hms=s=>{s=Math.round(s);return Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const day=(w,d)=>new Date(START.getFullYear(),START.getMonth(),START.getDate()+w*7+d);
 const fd=d=>d.getDate()+' '+MN[d.getMonth()];
@@ -195,8 +196,8 @@ const XT={R:'Renfo',C:'Course',V:'Vélo',N:'Natation',A:'Autre'};
 function today(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
 function render(){
   const T=parseT($('tgt').value),p=T?P(T):null;
-  $('tgtBig').textContent=T?hms(T):'0:00:00';$('tgtBig').classList.toggle('ph',!T);
-  $('hint').textContent=T?(vmaKmh()?'VMA saisie : '+vmaKmh()+' km/h':'VMA estimée depuis l\'objectif — saisis la tienne si tu la connais'):'Saisis ton objectif (h:mm:ss) dans le rond (ex. 3:30:00 ou 33000) pour calculer tes allures.';
+  $('tgtBig').textContent=T?goal(T):'0h00';$('tgtBig').classList.toggle('ph',!T);
+  $('hint').textContent=T?(vmaKmh()?'VMA saisie : '+vmaKmh()+' km/h':'VMA estimée depuis l\'objectif — saisis la tienne si tu la connais'):'Tape ton temps visé dans le rond (330 pour 3h30) pour calculer tes allures.';
   $('paces').innerHTML=!p?'':[['am','Marathon',p.AM,''],['','Semi',p.SEMI,'≈ '+hms(p.SEMI*21.0975)],['','10 km',p.K10,'≈ '+hms(p.K10*10).replace(/^0:/,'')],['','VMA',p.VMA,(3600/p.VMA).toFixed(1).replace('.',',')+' km/h'],['','Endurance',p.EFa,'à '+mmss(p.EFb)+'/km']]
    .map(([c,n,v,s])=>`<div class="pc ${c}"><b>${n}</b><span class="num">${mmss(v)}</span>/km<br><small>${s||'≈ '+(3600/v).toFixed(1).replace('.',',')+' km/h'}</small></div>`).join('');
   const now=today();let tot=0,nd=0;
@@ -217,7 +218,7 @@ function render(){
 }
 function goNow(){const wi=Math.floor((today()-START)/6048e5)+1;const el=$('s'+Math.min(12,Math.max(FIRST+1,wi)));if(el)el.scrollIntoView({behavior:'smooth'})}
 $('tgt').addEventListener('input',()=>{render();save()});
-$('tgt').addEventListener('blur',()=>{const T=parseT($('tgt').value);if(T){$('tgt').value=hms(T);save()}});
+$('tgt').addEventListener('blur',()=>{const T=parseT($('tgt').value);if(T){$('tgt').value=goal(T);save()}});
 $('vma').addEventListener('input',()=>{render();save()});
 $('goNow').addEventListener('click',goNow);
 $('bkCopy').addEventListener('click',()=>{const t=JSON.stringify({v:1,done,notes,extra,t:$('tgt').value,vma:$('vma').value});$('bkTxt').value=t;
