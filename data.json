@@ -1,25 +1,18 @@
 {
- "maj": "23:08",
+ "maj": "00:31",
  "meteo": {
   "ville": "Limoges",
-  "vent": 3,
-  "rafales": 6,
-  "vent_dir": 74,
+  "vent": 4,
+  "rafales": 9,
+  "vent_dir": 56,
   "pluie_heure": 0,
   "lever": "08:29",
-  "coucher": "17:10",
+  "coucher": "17:11",
   "duree_jour": 521,
-  "temp": 6,
+  "temp": 4,
   "code": 45,
   "jour": 0,
   "previsions": [
-   {
-    "date": "2026-12-15",
-    "code": 45,
-    "max": 12,
-    "min": 5,
-    "pluie": 0
-   },
    {
     "date": "2026-12-16",
     "code": 45,
@@ -29,7 +22,7 @@
    },
    {
     "date": "2026-12-17",
-    "code": 61,
+    "code": 80,
     "max": 10,
     "min": 7,
     "pluie": 73
@@ -40,6 +33,13 @@
     "max": 8,
     "min": 5,
     "pluie": 61
+   },
+   {
+    "date": "2026-12-19",
+    "code": 61,
+    "max": 9,
+    "min": 7,
+    "pluie": 100
    }
   ]
  }
