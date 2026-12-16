@@ -1,5 +1,5 @@
 {
- "maj": "19:07",
+ "maj": "19:57",
  "meteo": {
   "ville": "Limoges",
   "vent": 6,
@@ -10,7 +10,7 @@
   "coucher": "17:11",
   "duree_jour": 521,
   "temp": 9,
-  "code": 0,
+  "code": 1,
   "jour": 0,
   "previsions": [
    {
