@@ -1,16 +1,16 @@
 {
- "maj": "11:44",
+ "maj": "12:13",
  "meteo": {
   "ville": "Limoges",
-  "vent": 20,
-  "rafales": 48,
-  "vent_dir": 190,
-  "pluie_heure": 0,
+  "vent": 18,
+  "rafales": 55,
+  "vent_dir": 202,
+  "pluie_heure": 0.1,
   "lever": "08:32",
   "coucher": "17:12",
   "duree_jour": 520,
-  "temp": 9,
-  "code": 3,
+  "temp": 10,
+  "code": 61,
   "jour": 1,
   "previsions": [
    {
