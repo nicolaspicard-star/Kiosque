@@ -153,7 +153,7 @@ const W=[
 const LEG=new Set([3,4,5,7,8]);
 for(let i=0;i<11;i++){
   W[i].s.unshift([0,'RENFO','Bodypump 45′ (17h30)',{rm:45,renfo:LEG.has(i)?'Lendemain de grosse sortie longue : charges légères sur squats et fentes ; haut du corps et gainage normaux':i==10?'Dernier Pump avant le marathon : charges légères partout':'Charges habituelles. Jambes lourdes au réveil → vélo ou footing court à la place'}]);
-  W[i].s.splice(W[i].s.length-1,0,[4,'RENFO','CX Works (gainage)',{rm:30,renfo:(i==4||i==7?'Avant les 30 km : gainage pur, rien de lourd pour les jambes':i==10?'Dernier renfo : léger':'Gainage et abdos, sans entamer les jambes avant la sortie longue')+(i<2?' (jour férié : si le cours est maintenu)':'')}]);
+  if(i<2){W[i].s.splice(W[i].s.length-1,0,[4,'RENFO','Salle fermée ('+(i==0?'Noël':'Nouvel An')+')',{rm:0,renfo:'Pas de CX Works : 15–20′ de gainage à la maison si tu veux, sinon repos'}])}else{W[i].s.splice(W[i].s.length-1,0,[4,'RENFO','CX Works (gainage)',{rm:30,renfo:(i==4||i==7?'Avant les 30 km : gainage pur, rien de lourd pour les jambes':i==10?'Dernier renfo : léger':'Gainage et abdos, sans entamer les jambes avant la sortie longue')}]);}
 }
 const LBL={VMA:'VMA',10:'Allure 10 km',SEMI:'Allure semi',AM:'Allure marathon',EF:'Endurance',RACE:'Jour J',RENFO:'Renfo'};
 const NAME="Nicolas";
