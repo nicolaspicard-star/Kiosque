@@ -123,7 +123,7 @@ footer{padding-bottom:max(28px,env(safe-area-inset-bottom))}
 </style>
 <main class="band" style="padding-top:8px"><div class="wrap" id="plan"></div></main>
 <footer class="band" style="padding-top:0"><div class="wrap">
-  <p class="note">Allures déduites de l'objectif : <b>marathon</b> = temps ÷ 42,195 ; <b>semi</b> ≈ 17 s/km plus vite ; <b>10 km</b> ≈ 32 s/km plus vite ; <b>VMA</b> en supposant le 10 km à ~91 % de VMA ; <b>EF</b> = allure marathon + 45 à 70 s/km. Fractionné : 20′ de footing avant, 10′ de retour au calme après, récupérations en trot lent. Plan Vamos complet, 12 semaines à partir du lundi 21 décembre. Renfo : Bodypump le lundi, Pump/Abdo le samedi matin (jusqu'au 27 février), plus de Pump le samedi à partir de mars. Jours proposés : séance 1 le mardi, séance 2 le jeudi, sortie longue le dimanche. Sans VMA saisie, elle est estimée à partir de l'objectif. Tout est enregistré automatiquement sur ce téléphone, à chaque action. Semaine 6 : « 10 allure marathon » lu comme 10′ à allure marathon.</p>
+  <p class="note">Allures déduites de l'objectif : <b>marathon</b> = temps ÷ 42,195 ; <b>semi</b> ≈ 17 s/km plus vite ; <b>10 km</b> ≈ 32 s/km plus vite ; <b>VMA</b> en supposant le 10 km à ~91 % de VMA ; <b>EF</b> = allure marathon + 45 à 70 s/km. Fractionné : 20′ de footing avant, 10′ de retour au calme après, récupérations en trot lent. Plan Vamos complet, 12 semaines à partir du lundi 21 décembre. Renfo : Bodypump le lundi, Pump/Abdo le samedi matin du 9 janvier au 6 février (pas de cours le samedi pendant les vacances scolaires : Noël et hiver, zone A du 13 février au 1er mars), plus de Pump le samedi en mars. Jours proposés : séance 1 le mardi, séance 2 le jeudi, sortie longue le dimanche. Sans VMA saisie, elle est estimée à partir de l'objectif. Tout est enregistré automatiquement sur ce téléphone, à chaque action. Semaine 6 : « 10 allure marathon » lu comme 10′ à allure marathon.</p>
   <details class="bk"><summary>Sauvegarder / restaurer mes données</summary>
     <p class="note">Copie la sauvegarde (dans tes notes ou un message à toi-même) de temps en temps ; colle-la ici pour tout retrouver sur un autre téléphone.</p>
     <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bkCopy">Copier la sauvegarde</button><button class="btn l" id="bkLoad">Restaurer depuis le texte collé</button></div>
@@ -153,7 +153,7 @@ const W=[
 const LEG=new Set([3,4,5,7,8]);
 for(let i=0;i<11;i++){
   W[i].s.unshift([0,'RENFO','Bodypump 45′ (17h30)',{rm:45,renfo:LEG.has(i)?'Lendemain de grosse sortie longue : charges légères sur squats et fentes ; haut du corps et gainage normaux':i==10?'Dernier Pump avant le marathon : charges légères partout':'Charges habituelles. Jambes lourdes au réveil → vélo ou footing court à la place'}]);
-  if(i<10)W[i].s.splice(W[i].s.length-1,0,[5,'RENFO','Pump / Abdo 45′ (10h30)',{rm:45,renfo:(i==4||i==7)?'Veille des 30 km : haut du corps et abdos seulement, saute les morceaux jambes':'Veille de sortie longue : charges légères sur les jambes, abdos à fond'}]);
+  if(i>=2&&i<=6)W[i].s.splice(W[i].s.length-1,0,[5,'RENFO','Pump / Abdo 45′ (10h30)',{rm:45,renfo:i==4?'Veille des 30 km : haut du corps et abdos seulement, saute les morceaux jambes':'Veille de sortie longue : charges légères sur les jambes, abdos à fond'}]);
 }
 const LBL={VMA:'VMA',10:'Allure 10 km',SEMI:'Allure semi',AM:'Allure marathon',EF:'Endurance',RACE:'Jour J',RENFO:'Renfo'};
 const NAME="Nicolas";
