@@ -1,0 +1,2 @@
+# Une pesée par ligne : AAAA-MM-JJ 82,4 (le matin, à jeun, après les toilettes)
+# 2 à 3 pesées par semaine suffisent ; le kiosque calcule la moyenne de la semaine.
