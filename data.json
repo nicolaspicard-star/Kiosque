@@ -1,9 +1,9 @@
 {
- "maj": "19:19",
+ "maj": "20:16",
  "meteo": {
   "ville": "Limoges",
   "vent": 4,
-  "rafales": 8,
+  "rafales": 7,
   "vent_dir": 360,
   "pluie_heure": 0,
   "lever": "08:34",
