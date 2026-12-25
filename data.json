@@ -1,10 +1,10 @@
 {
- "maj": "03:45",
+ "maj": "04:34",
  "meteo": {
   "ville": "Limoges",
   "vent": 1,
-  "rafales": 4,
-  "vent_dir": 63,
+  "rafales": 5,
+  "vent_dir": 315,
   "pluie_heure": 0,
   "lever": "08:34",
   "coucher": "17:15",
@@ -25,21 +25,21 @@
     "code": 45,
     "max": 8,
     "min": 6,
-    "pluie": 4
+    "pluie": 0
    },
    {
     "date": "2026-12-27",
     "code": 61,
     "max": 7,
     "min": 2,
-    "pluie": 73
+    "pluie": 68
    },
    {
     "date": "2026-12-28",
     "code": 45,
     "max": 6,
     "min": 1,
-    "pluie": 6
+    "pluie": 3
    }
   ]
  }
