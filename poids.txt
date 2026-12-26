@@ -2,3 +2,4 @@
 # 2 à 3 pesées par semaine suffisent ; le kiosque calcule la moyenne de la semaine.
 2026-12-21 83,9
 2026-12-23 82,7
+2026-12-26 84,0
