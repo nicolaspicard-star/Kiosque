@@ -234,6 +234,9 @@ $('tgt').addEventListener('input',()=>{render();save()});
 $('tgt').addEventListener('blur',()=>{const T=parseT($('tgt').value);if(T){$('tgt').value=goal(T);save()}});
 $('vma').addEventListener('input',()=>{render();save()});
 $('goNow').addEventListener('click',goNow);
+const BUILD="2026-12-26b";
+function checkUpdate(){try{fetch(location.pathname,{cache:'reload'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD="([^"]+)"/);if(m&&m[1]!==BUILD&&!document.querySelector('form.af,.nt'))location.reload()}).catch(()=>{})}catch(e){}}
+checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.querySelector('form.af,.nt'))render()});
 $('bkCopy').addEventListener('click',()=>{const t=JSON.stringify({v:1,done,notes,extra,moved,t:$('tgt').value,vma:$('vma').value});$('bkTxt').value=t;
   try{navigator.clipboard.writeText(t).then(()=>{$('bkMsg').textContent='Sauvegarde copiée.'},()=>{$('bkMsg').textContent='Copie bloquée : sélectionne le texte ci-dessus et copie-le.'})}catch(e){$('bkMsg').textContent='Sélectionne le texte ci-dessus et copie-le.'}});
