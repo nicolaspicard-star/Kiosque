@@ -101,7 +101,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .ss.renfo .tx{color:var(--mut)}
 .ck{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;cursor:pointer;color:#111;font-size:20px;font-weight:700}
 .ck:focus-visible{outline:3px solid var(--coral)}
-.ss.done .tx,.ss.done .tg{opacity:.5}.ck{-webkit-appearance:none;appearance:none;padding:0;background-clip:padding-box}
+.pa{margin:6px 0 2px;padding:6px 10px;border-left:3px solid var(--mint);background:light-dark(#eef7f6,#132b2a);border-radius:0 8px 8px 0;font-size:14px;line-height:1.4}.pa b{color:light-dark(#2f7f78,#a6d6d4)}
+.ss.pso{border:2px dashed var(--mint)!important;border-radius:12px;margin:6px 8px}.t-P{background:transparent;border:1px solid var(--mint);color:light-dark(#2f7f78,#a6d6d4);margin-left:6px}
+.lg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mut);margin:10px 0 0}.lg span{display:inline-flex;align-items:center;gap:6px}.lg i{display:inline-block;width:18px;height:12px;border-radius:3px}
+.ss.done .tx,.ss.done .tg,.ss.done .pa{opacity:.5}.ck{-webkit-appearance:none;appearance:none;padding:0;background-clip:padding-box}
 .ss.done .ck{border:0;background:linear-gradient(180deg,var(--mint) 0%,var(--mint) 4%,var(--coral) 96%,var(--coral) 100%) no-repeat;background-size:100% 100%;box-shadow:none}
 .nb{margin-top:6px;background:none;border:0;padding:6px 0;min-height:32px;color:var(--coral);font:600 14px Inter,sans-serif;cursor:pointer}
 .nt{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,sans-serif;min-height:64px;resize:vertical}
@@ -122,7 +125,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .bk textarea{width:100%;min-height:90px;font:14px/1.4 ui-monospace,monospace;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 footer{padding-bottom:max(28px,env(safe-area-inset-bottom))}
 </style>
-<main class="band" style="padding-top:8px"><div class="wrap" id="plan"></div></main>
+<main class="band" style="padding-top:8px"><div class="wrap"><p class="lg"><span><i style="border-left:3px solid var(--mint);background:light-dark(#eef7f6,#132b2a)"></i>Ajout perso dans une séance Vamos</span><span><i style="border:2px dashed var(--mint)"></i>Séance perso ajoutée</span></p></div><div class="wrap" id="plan"></div></main>
 <footer class="band" style="padding-top:0"><div class="wrap">
   <p class="note">Allures déduites de l'objectif : <b>marathon</b> = temps ÷ 42,195 ; <b>semi</b> ≈ 17 s/km plus vite ; <b>10 km</b> ≈ 32 s/km plus vite ; <b>VMA</b> en supposant le 10 km à ~91 % de VMA ; <b>EF</b> = allure marathon + 45 à 70 s/km. Fractionné : 20′ de footing avant, 10′ de retour au calme après, récupérations en trot lent. Plan Vamos complet, 12 semaines à partir du lundi 21 décembre. Salle (Bodypump, Pump) : non planifiée, à ajouter avec « + Ajouter une séance » si tu veux. Le jour de chaque séance se change avec le menu sous la date. Jours proposés : séance 1 le mardi, séance 2 le jeudi, sortie longue le dimanche. Sans VMA saisie, elle est estimée à partir de l'objectif. Tout est enregistré automatiquement sur ce téléphone, à chaque action. Semaine 6 : « 10 allure marathon » lu comme 10′ à allure marathon.</p>
   <details class="bk"><summary>Sauvegarder / restaurer mes données</summary>
@@ -156,6 +159,14 @@ for(let i=0;i<11;i++){
   W[i].s.unshift([0,'RENFO','Bodypump 45′ (17h30)',{rm:45,renfo:LEG.has(i)?'Lendemain de grosse sortie longue : charges légères sur squats et fentes ; haut du corps et gainage normaux':i==10?'Dernier Pump avant le marathon : charges légères partout':'Charges habituelles. Jambes lourdes au réveil → vélo ou footing court à la place'}]);
   if(i>=2&&i<=6)W[i].s.splice(W[i].s.length-1,0,[5,'RENFO','Pump / Abdo 45′ (10h30)',{rm:45,renfo:i==4?'Veille des 30 km : haut du corps et abdos seulement, saute les morceaux jambes':'Veille de sortie longue : charges légères sur les jambes, abdos à fond'}]);
 }
+// ===== Personnalisation (par rapport au plan Vamos) =====
+const PW={1:9,2:12,3:14,4:10,5:10,6:14,7:10,8:14,9:12,10:8};
+for(const k in PW){const n=PW[k];W[k].s.push([2,'EF',(n>=14?'Sortie moyennement longue ':'Footing ')+n+' km en EF + 5 lignes droites',{ef:n,perso:1}])}
+const RAV=i=>i<=3?'ravito 40–60 g de glucides/h (gels du jour J)':i<=6?'ravito 60–75 g de glucides/h':'ravito 75–90 g de glucides/h';
+const SLA={1:'17 km EF puis 3 km en progression jusqu\'à ≈ 5:00/km (pas sous 4:50)',2:'sortie en EF stricte',3:'les 8 derniers km à 4:37 (allure marathon)',4:'les 5 derniers km en progression (pas sous 4:50)',6:'un semi complet à 4:37 (≈ 1h37) au milieu de la sortie — test de l\'allure marathon',7:'3×5 km à 4:37, récup 1 km EF — répétition générale (tenue, chaussures, petit-déj du jour J)',8:'12 km à 4:37 au milieu',9:'10 km à 4:37 — 2e répétition générale',10:'6 km à 4:37'};
+for(const k in SLA){const sl=W[k].s.find(x=>x[0]==6&&x[3].ef);if(sl)sl[3].add=SLA[k]+(sl[3].ef>=16?' ; '+RAV(+k):'')}
+{const f=W[11].s.find(x=>x[0]==1);if(f)f[3].add='au milieu du footing : 6×300 m vers 1:02, récup 1′ (rappel de vitesse)';
+ const r=W[11].s.find(x=>x[1]=='RACE');if(r)r[3].add='5 premiers km à 4:40–4:42 puis 4:37, jamais sous 4:35 avant le 30e km ; ravito 75–90 g/h';}
 const LBL={VMA:'VMA',10:'Allure 10 km',SEMI:'Allure semi',AM:'Allure marathon',EF:'Endurance',RACE:'Jour J',RENFO:'Renfo'};
 const NAME="Nicolas";
 const $=id=>document.getElementById(id);
@@ -219,7 +230,7 @@ function render(){
     return `<article class="wk${cur?' now':''}" id="s${i+1}"><div class="wh"><h2>Semaine <span>${i+1}</span> <i>des Vamos</i>${w.tag?`<span class="tag">${w.tag}</span>`:''}</h2><small>${fd(a)} → ${fd(b)} ${k?' · ≈ '+Math.round(k)+' km':''}${cur?' · cette semaine':''}</small></div>`+
     w.s.map((x,j)=>{if(x[1]=='RENFO')return null;const id=i+'-'+j,dd=moved[id]??x[0],d=day(i,dd),ok=!!done[id];tot++;if(ok)nd++;
       if(ok&&p&&x[1]!='RACE'){dT+=tm(x[3],p);dK+=km(x[3],p)}
-      return {d:dd,h:`<div class="ss${ok?' done':''}"><div class="dt"><span class="num">${d.getDate()}</span><small>${MN[d.getMonth()]}</small><select class="dsel" data-mv="${id}" aria-label="Changer le jour">${DN.map((n,q)=>`<option value="${q}"${q==dd?' selected':''}>${n}</option>`).join('')}</select>${dd!=x[0]?'<small class="mvd">déplacée</small>':''}</div><div><span class="ty t-${x[1]}">${LBL[x[1]]}</span><p class="tx">${esc(x[2])}</p><p class="tg">${target(x[3],p)}</p>${notes[id]?`<p class="nv">${esc(notes[id])}</p>`:''}<button class="nb" data-n="${id}">${notes[id]?'Modifier la note':'+ Ajouter une note'}</button></div><button class="ck" data-id="${id}" aria-pressed="${ok}" aria-label="Séance faite">${ok?'✓':''}</button></div>`}})
+      return {d:dd,h:`<div class="ss${ok?' done':''}${x[3].perso?' pso':''}"><div class="dt"><span class="num">${d.getDate()}</span><small>${MN[d.getMonth()]}</small><select class="dsel" data-mv="${id}" aria-label="Changer le jour">${DN.map((n,q)=>`<option value="${q}"${q==dd?' selected':''}>${n}</option>`).join('')}</select>${dd!=x[0]?'<small class="mvd">déplacée</small>':''}</div><div><span class="ty t-${x[1]}">${LBL[x[1]]}</span>${x[3].perso?'<span class="ty t-P">Perso</span>':''}<p class="tx">${esc(x[2])}</p><p class="tg">${target(x[3],p)}</p>${x[3].add?`<div class="pa"><b>+ Ajout perso :</b> ${esc(x[3].add)}</div>`:''}${notes[id]?`<p class="nv">${esc(notes[id])}</p>`:''}<button class="nb" data-n="${id}">${notes[id]?'Modifier la note':'+ Ajouter une note'}</button></div><button class="ck" data-id="${id}" aria-pressed="${ok}" aria-label="Séance faite">${ok?'✓':''}</button></div>`}})
     .filter(Boolean).concat((extra[i]||[]).map((e,k)=>{const d=day(i,e.d);dT+=e.min*60;if(e.t=='C')dK+=e.km||0;
       return {d:e.d+.5,h:`<div class="ss"><div class="dt"><span class="num">${d.getDate()}</span><small>${DN[(d.getDay()+6)%7]} ${MN[d.getMonth()]}</small></div><div><span class="ty t-X">${XT[e.t]||'Autre'} · ajoutée</span><p class="tx">${esc(e.l||XT[e.t]||'Séance')}</p><p class="tg"><b>${e.min} min</b>${e.km?' · <b>'+String(e.km).replace('.',',')+' km</b>':''}</p></div><button class="del" data-x="${i}:${k}" aria-label="Supprimer la séance">✕</button></div>`}}))
     .sort((u,v)=>u.d-v.d).map(o=>o.h).join('')+addBox(i)+`${(KD+=dK,'')}<div class="bil">Bilan de la semaine : <b>${dT?hm(dT):'0h00'}</b> d'entraînement · <b>${Math.round(dK*10)/10>0?String(Math.round(dK*10)/10).replace('.',','):'0'} km</b> courus<small>${p?'Prévu au plan : ≈ '+hm(w.s.reduce((t,x)=>t+(x[1]=='RACE'||x[1]=='RENFO'?0:tm(x[3],p)),0))+' · ≈ '+Math.round(k)+' km. Séances du plan comptées sur estimation, une fois cochées.':'Saisis ton objectif pour estimer les séances du plan.'}</small></div></article>`}).join('');
@@ -234,7 +245,7 @@ $('tgt').addEventListener('input',()=>{render();save()});
 $('tgt').addEventListener('blur',()=>{const T=parseT($('tgt').value);if(T){$('tgt').value=goal(T);save()}});
 $('vma').addEventListener('input',()=>{render();save()});
 $('goNow').addEventListener('click',goNow);
-const BUILD="2026-12-26b";
+const BUILD="2026-12-26c";
 function checkUpdate(){try{fetch(location.pathname,{cache:'reload'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD="([^"]+)"/);if(m&&m[1]!==BUILD&&!document.querySelector('form.af,.nt')){let k='';try{k=sessionStorage.getItem('rl')}catch(e){}if(k!==m[1]){try{sessionStorage.setItem('rl',m[1])}catch(e){}location.reload()}}}).catch(()=>{})}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.querySelector('form.af,.nt'))render()});
